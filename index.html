@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fatima Eryn Egusquiza · Portfolio</title>
+  <meta name="description" content="Fatima Eryn Egusquiza: Computer Science student at UPLB building mobile and web apps.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <div class="wrap">
+    <nav class="nav glass" aria-label="Main">
+      <a class="brand" href="#">Fatima Eryn</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <main style="display: contents">
+      <header class="hero">
+        <span class="eyebrow">Computer Science · UPLB</span>
+        <h1>Hi, I'm Fatima Eryn.<br><span class="accent">I build apps that solve everyday problems.</span></h1>
+        <p class="lead">I'm a Computer Science student at the University of the Philippines Los Baños. I build mobile and web apps with Flutter, React and Firebase, and I've worked on an award-winning game and startup pitches.</p>
+        <div class="socials" data-socials></div>
+      </header>
+
+      <section id="about" class="about" aria-labelledby="about-title">
+        <div class="card glass">
+          <span class="eyebrow">About</span>
+          <h2 id="about-title" style="font-size: 28px; font-weight: 800">A developer who likes the whole picture.</h2>
+          <p>I enjoy taking an idea from research to a working app: talking to users, sizing the market, designing the screens, then building it. My projects range from a Firebase food-sharing app and a MERN e-commerce site to a Godot game that placed 3rd at UNIDO ITPO Bahrain's Global Call 2026.</p>
+          <p>Outside class I edit short-form video for fitness and lifestyle brands, and I recently joined User Experience Los Baños to grow as a designer.</p>
+          <p style="font-size: 14px">Based in Sta. Rosa City, Laguna · English, Filipino, Japanese (JLPT N4)</p>
+        </div>
+        <div class="card glass">
+          <span class="eyebrow">Skills</span>
+          <div id="skills" style="display: flex; flex-direction: column; gap: 14px"></div>
+        </div>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-title">
+        <div class="section-head">
+          <h2 id="projects-title">Projects</h2>
+          <p>Click a project to open its live site, code, or case study.</p>
+        </div>
+        <div class="projects" id="project-grid"></div>
+      </section>
+
+      <section id="timeline" aria-labelledby="timeline-title">
+        <div class="section-head">
+          <h2 id="timeline-title">Timeline</h2>
+          <div class="legend">
+            <span><i class="dot edu"></i>Education</span>
+            <span><i class="dot exp"></i>Experience</span>
+          </div>
+        </div>
+        <div class="timeline" id="timeline-track"></div>
+      </section>
+
+      <section id="contact" class="contact glass" aria-labelledby="contact-title">
+        <span class="eyebrow">Contact</span>
+        <h2 id="contact-title">Let's work together.</h2>
+        <p>I'm open to internships and projects in mobile, web and UX. The fastest way to reach me is email.</p>
+        <div class="socials" data-socials></div>
+      </section>
+    </main>
+
+    <footer class="site">© <span id="year"></span> Fatima Eryn Egusquiza</footer>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
