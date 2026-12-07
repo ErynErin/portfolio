@@ -1,0 +1,266 @@
+/*
+ * All site content lives here.
+ *
+ * Projects: the card opens `live` if set, else `github`, else its detail page
+ * (project.html?p=<slug>). Drop a cover image at assets/projects/<slug>/cover.png
+ * and it shows up automatically. Gallery images listed in `gallery` go in the
+ * same folder; until a file exists, a labelled placeholder is shown.
+ */
+
+const PROFILE = {
+  name: 'Fatima Eryn Egusquiza',
+  short: 'Fatima Eryn',
+  role: 'Computer Science student · App developer',
+  location: 'Sta. Rosa City, Laguna, Philippines',
+  email: 'fatimaerynn@gmail.com',
+  github: 'https://github.com/ErynErin',
+  linkedin: 'https://www.linkedin.com/in/fatima-eryn-egusquiza',
+};
+
+const SKILLS = [
+  { group: 'Languages', items: ['Python', 'JavaScript', 'Dart', 'Java', 'C', 'GDScript'] },
+  { group: 'Web', items: ['React', 'Node.js', 'Express.js', 'Flask', 'HTML', 'CSS'] },
+  { group: 'Mobile & data', items: ['Flutter', 'Firebase', 'Firestore', 'MongoDB', 'MySQL'] },
+  { group: 'Tools', items: ['Git', 'GitHub', 'Godot', 'VS Code', 'Canva'] },
+];
+
+const PROJECTS = [
+  {
+    slug: 'ted',
+    title: 'Ted: The Pond',
+    when: 'Jul 2025 – Jan 2026',
+    summary: 'A 2D action-adventure platformer about a tadpole surviving a polluted pond, themed on SDG 14: Life Below Water.',
+    tags: ['Godot', 'GDScript'],
+    live: 'https://leafyerinn.itch.io/the-pond',
+    github: 'https://github.com/ErynErin/The-Pond',
+    awards: [
+      'UNIDO ITPO Bahrain Global Call 2026 · 3rd Place',
+      'DTI Young Creatives Challenge Season 3 · Semi-Finalist',
+    ],
+  },
+  {
+    slug: 'sagap-ai',
+    title: 'Sagap.AI',
+    when: '2026',
+    summary: 'AI-powered disaster command: an LGU dashboard and a citizen app for alerts, evacuation routes and verified reports.',
+    tags: ['Product design', 'Prototype', 'AI'],
+    badge: 'Proposal + prototype',
+    detail: {
+      lead: 'An AI-powered disaster command system proposed for the AI Ready ASEAN Youth Challenge 2026 (Google.org, Crisis Response track).',
+      role: 'Co-founder and contact person, team Qataract Studios',
+      team: 'Fatima Eryn Egusquiza, Emarie Andalajao',
+      problem: 'During floods and typhoons, local governments get scattered reports from calls and social media, and residents lack clear, current guidance on where to go.',
+      sections: [
+        {
+          heading: 'LGU command dashboard',
+          points: [
+            'Live map of incidents, evacuation centers and resources.',
+            'NLP triage that sorts social media posts into urgent requests.',
+            'Predictive logistics for relief goods and responders.',
+            'Mass alerts sent to residents by area.',
+          ],
+        },
+        {
+          heading: 'Citizen app',
+          points: [
+            '"Ligtas", a multilingual AI assistant for disaster questions.',
+            'Dynamic evacuation routes that avoid flooded roads.',
+            'Go-bag checklist and preparedness guides.',
+            'Bayanihan photo reports, verified with computer vision.',
+            'Resilience Points and badges to reward preparedness.',
+            'Offline and SMS mode for low-signal areas.',
+          ],
+        },
+      ],
+      facts: [
+        ['Pilot areas', 'Marikina and Cainta'],
+        ['Stage', 'Proposal with clickable prototypes'],
+      ],
+      demos: [
+        ['Open desktop prototype', 'demos/sagap-ai/desktop.html'],
+        ['Open mobile prototype', 'demos/sagap-ai/mobile.html'],
+      ],
+      gallery: [
+        ['dashboard.png', 'LGU command dashboard'],
+        ['mobile-home.png', 'Citizen app home', 'tall'],
+        ['mobile-ligtas.png', 'Ligtas AI assistant', 'tall'],
+      ],
+    },
+  },
+  {
+    slug: 'panko',
+    title: 'Panko',
+    when: 'Apr – May 2026',
+    summary: 'A food-sharing app for Elbi: post, request and exchange food, with QR-verified handoffs and location-based discovery.',
+    tags: ['Flutter', 'Dart', 'Firebase'],
+    coverFit: 'contain',
+    detail: {
+      lead: 'A mobile app that helps people in Los Baños (Elbi) share extra food instead of throwing it away.',
+      role: 'Developer, team project',
+      problem: 'Students and residents often have leftover food or ingredients, but no simple, trusted way to pass them on to someone nearby.',
+      sections: [
+        {
+          heading: 'Features',
+          points: [
+            'Post, request and exchange food items.',
+            'Accept or decline incoming requests.',
+            'QR code verification when an exchange happens.',
+            'Transaction history for every exchange.',
+            'Location-based discovery within a chosen radius.',
+            'Push notifications, user profiles and dark mode.',
+          ],
+        },
+      ],
+      facts: [
+        ['Stack', 'Flutter, Dart, Firebase Auth, Firestore, Cloud Messaging'],
+        ['Platform', 'Android and iOS'],
+      ],
+      gallery: [
+        ['home.png', 'Home feed', 'tall'],
+        ['post.png', 'Posting an item', 'tall'],
+        ['qr.png', 'QR exchange', 'tall'],
+        ['profile.png', 'Profile', 'tall'],
+      ],
+    },
+  },
+  {
+    slug: 'aniway',
+    title: 'AniWay',
+    when: 'Apr – May 2026',
+    summary: 'A farm-to-table e-commerce app with a product catalog, cart, order tracking and an admin dashboard with sales reports.',
+    tags: ['React', 'Node.js', 'Express', 'MongoDB'],
+    github: 'https://github.com/CMSC100-Laboratory/jeenosaur',
+  },
+  {
+    slug: 'climate-clustering',
+    title: 'Philippine Climate Zone Clustering',
+    when: 'Oct – Nov 2026',
+    summary: 'Groups the 18 Philippine regions by monthly climate using NASA POWER data, comparing K-means, Hierarchical, GMM and DBSCAN.',
+    tags: ['Python', 'Matplotlib', 'NASA POWER'],
+    live: 'https://faegusquiza.github.io/cmsc170-k/',
+    github: 'https://github.com/faegusquiza/cmsc170-k',
+  },
+  {
+    slug: 'dorm-manager',
+    title: 'Dorm Manager',
+    when: '2026',
+    summary: 'A mobile app for dorm managers and tenants: rooms, monthly rent, payments and maintenance reports.',
+    tags: ['Flutter', 'Dart', 'Firebase'],
+    github: 'https://github.com/ErynErin/dorm-app',
+  },
+  {
+    slug: 'aralin',
+    title: 'Aralin',
+    summary: 'A peer-to-peer academic marketplace where upper-year students tutor and sell study notes to first and second years.',
+    tags: ['Startup', 'Market research', 'SDG 4'],
+    badge: 'Startup pitch',
+    detail: {
+      lead: 'Learn better, earn faster. A peer tutoring and study-notes marketplace, pitched to Startup QC.',
+      role: 'Market research and competitor analysis',
+      team: 'Emarie Andalajao (CEO), Rayven, RJ, Fatima Eryn Egusquiza',
+      problem: 'Licensure exam results show an average failing rate of 47.26%, and paid tutoring is expensive. Upper-year students already have the knowledge and notes that lower years need.',
+      sections: [
+        {
+          heading: 'How it works',
+          points: [
+            'Learners (1st–2nd year) book peer tutoring sessions or buy study notes.',
+            'Tutors (3rd–4th year) earn from sessions and notes they upload.',
+            'An AI meeting transcriber turns sessions into notes.',
+            'Chat filtering keeps conversations safe and on-platform.',
+          ],
+        },
+        {
+          heading: 'My work',
+          points: [
+            'Market analysis: board exam results and tutoring market size.',
+            'Competitor feature matrix against existing tutoring and notes platforms.',
+          ],
+        },
+      ],
+      facts: [
+        ['Validation', 'Survey of 103 students; about 70% said they would use it'],
+        ['Goal', 'SDG 4: Quality Education'],
+      ],
+      gallery: [
+        ['pitch-1.png', 'Pitch deck'],
+        ['market.png', 'Market analysis'],
+        ['competitors.png', 'Competitor matrix'],
+      ],
+    },
+  },
+  {
+    slug: 'city-pollution',
+    title: 'City Pollution Reduction Plan',
+    when: 'Nov 2025',
+    summary: 'A linear programming solver that picks the cheapest mix of 30 mitigation projects to meet targets for 10 pollutants, showing every simplex step.',
+    tags: ['Python', 'Flask', 'JavaScript'],
+    github: 'https://github.com/ErynErin/City-Pollution-Reduction-Plan',
+  },
+  {
+    slug: 'ai-literacy',
+    title: 'AI Literacy App',
+    summary: 'A mother-tongue-first reading app for Grades 3–6 with diagnostics, worksheets, games and a teacher dashboard.',
+    tags: ['EdTech', 'SDG 4'],
+    badge: 'Concept',
+    detail: {
+      lead: 'A concept for a mother-tongue-first literacy app, pitched by team NSGC Gals at the DisruptorX pitch competition. Idea stage; no build yet.',
+      role: 'Co-founder, concept and research',
+      team: 'Karl Margueritte Dimatatac, Franchesca Niña Marie Alvis, Fatima Eryn Egusquiza',
+      problem: 'Only 30.52% of Grade 3 and 19.56% of Grade 6 learners are reading-proficient (Senate, 2026). Many learn best in their mother tongue first.',
+      sections: [
+        {
+          heading: 'Planned features',
+          points: [
+            'Diagnostic test to place each learner at the right level.',
+            'Worksheets in the learner’s mother tongue, then Filipino and English.',
+            'A gamified visual novel and an obstacle game for practice.',
+            'Teacher dashboard to track class progress.',
+          ],
+        },
+      ],
+      facts: [
+        ['Users', 'Grade 3–6 learners and their teachers'],
+        ['Stage', 'Concept / pitch'],
+        ['Goal', 'SDG 4: Quality Education'],
+      ],
+      gallery: [
+        ['concept.png', 'Concept slide'],
+      ],
+    },
+  },
+  {
+    slug: 'ic-sched',
+    title: 'IC-Sched',
+    summary: 'A desktop course planner for UPLB ICS students: browse course offerings, pick sections and build a weekly schedule.',
+    tags: ['Java', 'JavaFX'],
+    github: 'https://github.com/ErynErin/IC-Sched',
+  },
+  {
+    slug: 'mood-tracker',
+    title: 'Mood Tracker',
+    summary: 'Logs moods with emotions, exercise and weather, then shows a history you can open, review and delete.',
+    tags: ['Flutter', 'Dart'],
+    github: 'https://github.com/ErynErin/mood-tracker',
+  },
+  {
+    slug: 'rae-portfolio',
+    title: 'Rae Carmel Portfolio',
+    summary: 'A personal portfolio website built for Rae Carmel, with embedded video work and a works page.',
+    tags: ['HTML', 'CSS', 'JavaScript'],
+    live: 'https://raecarmel.github.io/portfolio/',
+    github: 'https://github.com/raecarmel/portfolio',
+  },
+];
+
+/* Timeline, oldest first. type: 'edu' | 'exp' | 'next' */
+const TIMELINE = [
+  { type: 'edu', date: 'Graduated 2024', title: 'Senior High School', sub: 'University of Perpetual Help System Laguna, Biñan' },
+  { type: 'exp', date: 'Aug 2023 – May 2024', title: 'Treasurer', sub: 'University of Perpetual Help System Laguna' },
+  { type: 'exp', date: 'Sep 2023 – May 2024', title: 'Secretariat Board Member', sub: 'Youth Entrepreneur Society, Biñan', note: 'Helped run a fundraiser that raised ₱10,000+' },
+  { type: 'exp', date: 'Feb – Mar 2024', title: 'On-the-Job Trainee', sub: 'UPHSL University Library', note: 'Digitized theses for the library archive' },
+  { type: 'edu', date: 'Aug 2024 – May 2028', title: 'BS Computer Science', sub: 'University of the Philippines Los Baños' },
+  { type: 'exp', date: 'May – Jul 2026', title: 'E-commerce Reseller & Operations Manager', sub: 'Perfume Collection' },
+  { type: 'exp', date: 'Jul 2026 – Present', title: 'Freelance Video Editor', sub: 'Fitness coaching & lifestyle brands · Remote', note: 'Edits 5 short-form reels a week' },
+  { type: 'exp', date: 'Nov 2026 – Present', title: 'Member', sub: 'User Experience Los Baños' },
+  { type: 'next', date: 'Next', title: 'Open to internships', sub: 'Mobile · Web · UX' },
+];
