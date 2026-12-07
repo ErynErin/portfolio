@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SAGAP.AI — Disaster Resilience Platform</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "surface": "#0f131d",
+        "surface-low": "#171b26",
+        "surface-container": "#1c1f2a",
+        "surface-high": "#262a35",
+        "surface-highest": "#313540",
+        "surface-lowest": "#0a0e18",
+        "surface-bright": "#353944",
+        "primary": "#3cddc7",
+        "primary-dim": "#009182",
+        "primary-container": "#001c18",
+        "on-primary": "#003731",
+        "secondary": "#ffb95f",
+        "secondary-container": "#ee9800",
+        "on-secondary-container": "#5b3800",
+        "tertiary": "#ffb3ad",
+        "tertiary-container": "#390003",
+        "on-tertiary-container": "#eb4141",
+        "on-surface": "#dfe2f1",
+        "on-surface-variant": "#c6c6cd",
+        "outline": "#909097",
+        "outline-variant": "#45464d",
+        "error": "#ffb4ab",
+        "error-container": "#93000a",
+      },
+    },
+  },
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    display: inline-block; line-height: 1;
+  }
+  body { font-family: 'Inter', sans-serif; background: #0f131d; color: #dfe2f1; margin: 0; padding: 0; }
+  .headline { font-family: 'Space Grotesk', sans-serif; }
+  .screen { display: none; }
+  .screen.active { display: flex; flex-direction: column; }
+  .glass { background: rgba(49,53,64,0.6); backdrop-filter: blur(20px); }
+  .neon-glow { filter: drop-shadow(0 0 8px #3cddc7); }
+  .pulse-ring { animation: pulse-ring 2s ease infinite; }
+  @keyframes pulse-ring { 0%,100%{opacity:1} 50%{opacity:.4} }
+  .fade-in { animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+  .chat-bubble-in { animation: bubbleIn 0.25s ease; }
+  @keyframes bubbleIn { from{opacity:0;transform:scale(0.95)} to{opacity:1;transform:scale(1)} }
+  .scan-line { animation: scan 2s linear infinite; }
+  @keyframes scan { 0%{top:0%} 100%{top:100%} }
+  .route-path { stroke-dasharray: 600; stroke-dashoffset: 600; animation: drawPath 1.5s ease forwards 0.3s; }
+  @keyframes drawPath { to { stroke-dashoffset: 0; } }
+  .progress-bar { transition: width 1s ease; }
+  ::-webkit-scrollbar { width: 4px; } ::-webkit-scrollbar-track { background: #0f131d; } ::-webkit-scrollbar-thumb { background: #313540; border-radius: 2px; }
+  .nav-item { transition: all 0.15s ease; }
+  .nav-item:active { transform: scale(0.9); }
+  input, textarea, select { font-family: 'Inter', sans-serif; }
+  .typing-dot { animation: typingBounce 1.2s ease infinite; }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typingBounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+  .badge-glow { box-shadow: 0 0 20px rgba(60,221,199,0.15); }
+  .sos-glow { box-shadow: 0 0 30px rgba(235,65,65,0.4); }
+  .checklist-item { transition: all 0.2s ease; }
+  .checklist-item.checked { opacity: 0.6; }
+  .check-icon { transition: all 0.2s ease; }
+  .ai-analyzing { animation: aiPulse 1s ease infinite; }
+  @keyframes aiPulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+  .verify-bar { transition: width 0.3s ease; }
+  .profile-avatar { background: linear-gradient(135deg, #3cddc7 0%, #009182 100%); }
+  .nav-ask-btn { background: linear-gradient(135deg, #3cddc7, #009182); }
+  .flood-level-bar { transition: width 1.2s ease; }
+</style>
+</head>
+<body class="min-h-screen overflow-hidden">
+
+<div id="app" class="relative w-full max-w-sm mx-auto h-screen flex flex-col bg-surface overflow-hidden">
+
+  <!-- TOP BAR -->
+  <header id="topbar" class="flex-shrink-0 flex justify-between items-center px-5 py-3 bg-surface z-50" style="box-shadow:0 20px 40px rgba(60,221,199,0.04);">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings:'FILL' 1;">bolt</span>
+      <span class="headline font-black text-primary tracking-widest text-lg">SAGAP.AI</span>
+    </div>
+    <div class="flex items-center gap-3">
+      <span id="badge-indicator" class="text-xs font-bold text-primary bg-primary-container px-2 py-0.5 rounded hidden headline">LOCAL SCOUT</span>
+      <span class="material-symbols-outlined text-primary text-xl cursor-pointer hover:opacity-70 transition-opacity" onclick="toggleBattery()">battery_saver</span>
+    </div>
+  </header>
+
+  <!-- SCREENS CONTAINER -->
+  <div class="flex-1 overflow-y-auto overflow-x-hidden" id="screens-container">
+
+    <!-- ====== SCREEN: ASK (Home/Ligtas) ====== -->
+    <div id="screen-ask" class="screen active fade-in flex-col pb-32">
+      <div class="flex items-center justify-between mx-4 mt-4 mb-5">
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-primary-container">
+          <div class="w-2 h-2 rounded-full bg-primary pulse-ring"></div>
+          <span class="headline font-bold text-xs tracking-widest text-primary uppercase">LIVE STATUS: CLEAR</span>
+        </div>
+        <div class="flex items-center gap-2 bg-surface-low px-3 py-1.5 rounded-lg cursor-pointer" onclick="toggleOffline(this)">
+          <span class="font-bold text-[10px] uppercase tracking-tighter text-on-surface-variant" id="offline-label">OFFLINE MODE</span>
+          <div class="w-8 h-4 bg-surface-highest rounded-full relative p-0.5 transition-colors" id="offline-toggle">
+            <div class="w-3 h-3 bg-on-surface-variant rounded-full transition-all duration-200" id="offline-knob"></div>
+          </div>
+        </div>
+      </div>
+
+      <section class="mx-4 mb-5 relative">
+        <div class="absolute -top-8 -right-8 w-32 h-32 bg-primary opacity-10 blur-3xl rounded-full pointer-events-none"></div>
+        <div class="bg-surface-low p-5 rounded-xl relative overflow-hidden">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h2 class="headline font-bold text-xl text-on-surface mb-0.5">Ligtas Home</h2>
+              <p class="text-sm text-on-surface-variant">Your multilingual AI safety co-pilot.</p>
+            </div>
+            <div class="p-2.5 bg-primary-container rounded-lg">
+              <span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings:'FILL' 1;">smart_toy</span>
+            </div>
+          </div>
+          <div class="bg-surface-highest bg-opacity-50 p-3 rounded-lg border-l-2 border-primary mb-3">
+            <p class="headline font-medium text-on-surface italic text-base leading-relaxed">"Ano ang pinakamalapit na ligtas na daan?"</p>
+          </div>
+          <button class="w-full py-3 bg-primary text-on-primary headline font-bold text-sm tracking-widest uppercase flex items-center justify-center gap-2 rounded hover:opacity-90 transition-all active:scale-95" onclick="switchTab('ask-chat')">
+            <span class="material-symbols-outlined text-lg">mic</span>
+            ASK LIGTAS AI
+          </button>
+        </div>
+      </section>
+
+      <div class="mx-4 grid grid-cols-2 gap-3 mb-5">
+        <div class="col-span-2 bg-surface-low p-4 rounded-xl flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full border-2 border-primary border-opacity-30 flex items-center justify-center bg-surface-highest badge-glow">
+              <span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings:'FILL' 1;">military_tech</span>
+            </div>
+            <div>
+              <p class="text-[10px] text-on-surface-variant uppercase tracking-widest mb-0.5">Resilience Points</p>
+              <p class="headline font-black text-2xl text-primary" id="rp-display">850</p>
+            </div>
+          </div>
+          <div class="text-right">
+            <p class="text-[10px] text-on-surface-variant uppercase tracking-widest mb-0.5">Current Rank</p>
+            <p class="headline font-bold text-on-surface">Local Scout</p>
+          </div>
+        </div>
+        <div class="bg-surface-low p-4 rounded-xl flex flex-col justify-between cursor-pointer hover:bg-surface-high transition-colors active:scale-95" onclick="switchTab('bayanihan')">
+          <div class="w-9 h-9 rounded bg-secondary-container flex items-center justify-center mb-3">
+            <span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings:'FILL' 1;">add_a_photo</span>
+          </div>
+          <div>
+            <h3 class="headline font-bold text-on-surface leading-tight">Community<br/>Report</h3>
+            <p class="text-[10px] text-on-surface-variant mt-1.5 uppercase tracking-tighter">Submit Intel</p>
+          </div>
+        </div>
+        <div class="bg-surface-low p-4 rounded-xl flex flex-col justify-between cursor-pointer hover:bg-surface-high transition-colors active:scale-95" onclick="switchTab('checklist')">
+          <div class="w-9 h-9 rounded bg-tertiary-container flex items-center justify-center mb-3">
+            <span class="material-symbols-outlined text-on-tertiary-container" style="font-variation-settings:'FILL' 1;">inventory_2</span>
+          </div>
+          <div>
+            <h3 class="headline font-bold text-on-surface leading-tight">Go-Bag<br/>Status</h3>
+            <p class="text-[10px] text-on-surface-variant mt-1.5 uppercase tracking-tighter">Checklist: <span id="checklist-pct-home">75</span>%</p>
+          </div>
+        </div>
+      </div>
+
+      <section class="mx-4">
+        <div class="flex items-center justify-between mb-3">
+          <h4 class="headline font-bold text-xs uppercase tracking-widest text-on-surface-variant">Tactical Logs</h4>
+          <span class="text-[10px] text-primary cursor-pointer">VIEW ALL</span>
+        </div>
+        <div class="space-y-1.5" id="tactical-logs">
+          <div class="bg-surface-lowest p-3 rounded flex items-center gap-3">
+            <span class="text-[10px] text-on-surface-variant font-mono">14:02</span>
+            <p class="text-xs text-on-surface flex-1">Evacuation route updated for Sector 7</p>
+            <span class="material-symbols-outlined text-sm text-on-surface-variant">chevron_right</span>
+          </div>
+          <div class="bg-surface-lowest p-3 rounded flex items-center gap-3">
+            <span class="text-[10px] text-on-surface-variant font-mono">09:15</span>
+            <p class="text-xs text-on-surface flex-1">New badge earned: Flood Awareness</p>
+            <span class="material-symbols-outlined text-sm text-on-surface-variant">chevron_right</span>
+          </div>
+          <div class="bg-surface-lowest p-3 rounded flex items-center gap-3">
+            <span class="text-[10px] text-on-surface-variant font-mono">07:44</span>
+            <p class="text-xs text-on-surface flex-1">Go-bag checklist updated — 1 item missing</p>
+            <span class="material-symbols-outlined text-sm text-on-surface-variant">chevron_right</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ====== SCREEN: ASK CHAT ====== -->
+    <div id="screen-ask-chat" class="screen fade-in flex-col" style="height:calc(100vh - 120px);">
+      <div class="flex items-center gap-3 px-4 py-3 bg-surface border-b border-surface-highest border-opacity-50">
+        <button onclick="switchTab('ask')" class="text-on-surface-variant hover:text-primary transition-colors">
+          <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <div class="w-2 h-2 rounded-full bg-primary pulse-ring"></div>
+          <span class="headline font-bold text-sm text-on-surface">LIGTAS AI</span>
+        </div>
+        <div class="ml-auto flex gap-2">
+          <button id="lang-tagalog" onclick="setLang('Tagalog')" class="text-[10px] bg-primary-container text-primary px-2 py-0.5 rounded font-bold transition-all">TAGALOG</button>
+          <button id="lang-english" onclick="setLang('English')" class="text-[10px] bg-surface-highest text-on-surface-variant px-2 py-0.5 rounded font-bold transition-all">ENGLISH</button>
+          <button id="lang-hiligaynon" onclick="setLang('Hiligaynon')" class="text-[10px] bg-surface-highest text-on-surface-variant px-2 py-0.5 rounded font-bold transition-all">HILIGAYNON</button>
+        </div>
+      </div>
+
+      <div class="mx-4 mt-3 bg-surface-lowest p-3 rounded-lg flex items-center justify-between">
+        <div>
+          <p class="text-[10px] font-bold text-on-surface uppercase tracking-widest">SYSTEM STATUS: OFFLINE-READY</p>
+          <p class="text-[10px] text-on-surface-variant mt-0.5">Cached data last updated: 4 mins ago</p>
+        </div>
+        <span class="text-[10px] text-on-surface-variant">REGION: METRO MANILA</span>
+      </div>
+
+      <div class="flex-1 overflow-y-auto px-4 py-3 space-y-4" id="chat-messages">
+        <div class="flex gap-3 chat-bubble-in">
+          <div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center flex-shrink-0">
+            <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings:'FILL' 1;">smart_toy</span>
+          </div>
+          <div class="flex-1">
+            <div class="bg-surface-low p-3 rounded-xl rounded-tl-none text-sm text-on-surface leading-relaxed">
+              Magandang araw. Ako si Ligtas Smart Assistant. Paano kita matutulungan ngayon? Ang aking data ay naka-cache para sa offline use.
+            </div>
+            <span class="text-[10px] text-on-surface-variant mt-1 block">LIGTAS ASSISTANT • NOW</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mx-4 mb-2 flex items-center gap-2 bg-error-container px-3 py-2 rounded-lg">
+        <span class="material-symbols-outlined text-on-tertiary-container text-sm" style="font-variation-settings:'FILL' 1;">warning</span>
+        <span class="text-[10px] font-bold text-on-tertiary-container uppercase tracking-wider">FLOOD WARNING LEVEL 2</span>
+      </div>
+
+      <div class="px-4 pb-4 flex gap-2">
+        <input id="chat-input" type="text" placeholder="Ask Ligtas... (e.g., Saan ang evacuation center?)" class="flex-1 bg-surface-highest border-none rounded-lg text-on-surface placeholder-on-surface-variant text-sm px-4 py-3 focus:outline-none focus:ring-1 focus:ring-primary" onkeydown="if(event.key==='Enter')sendChat()"/>
+        <button onclick="sendChat()" class="w-11 h-11 bg-primary-container rounded-lg flex items-center justify-center hover:bg-primary transition-colors group">
+          <span class="material-symbols-outlined text-primary group-hover:text-on-primary">mic</span>
+        </button>
+        <button class="w-11 h-11 bg-error-container rounded-lg flex items-center justify-center sos-glow active:scale-90 transition-transform" onclick="triggerSOS()">
+          <span class="headline font-black text-on-tertiary-container text-xs">SOS</span>
+        </button>
+      </div>
+
+      <div class="px-4 pb-20 flex gap-2 flex-wrap">
+        <button onclick="quickChat('Ano ang pinakamalapit na ligtas na daan?')" class="text-[10px] bg-surface-low text-on-surface-variant px-3 py-1.5 rounded-full border border-outline-variant border-opacity-30 hover:border-primary hover:text-primary transition-all">Nearest safe route</button>
+        <button onclick="quickChat('Mayroon ba akong kailangang dalhin mula sa aking Go-Bag?')" class="text-[10px] bg-surface-low text-on-surface-variant px-3 py-1.5 rounded-full border border-outline-variant border-opacity-30 hover:border-primary hover:text-primary transition-all">Go-bag check</button>
+        <button onclick="quickChat('Anong flood level ang kasalukuyan sa aking area?')" class="text-[10px] bg-surface-low text-on-surface-variant px-3 py-1.5 rounded-full border border-outline-variant border-opacity-30 hover:border-primary hover:text-primary transition-all">Flood status</button>
+      </div>
+    </div>
+
+    <!-- ====== SCREEN: ROUTES ====== -->
+    <div id="screen-routes" class="screen fade-in relative" style="height:calc(100vh - 120px); overflow:hidden;">
+      <div class="absolute inset-0 bg-surface-lowest">
+        <svg class="w-full h-full opacity-20" viewBox="0 0 400 700" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#3cddc7" stroke-width="0.5" opacity="0.3">
+            <line x1="0" y1="100" x2="400" y2="100"/><line x1="0" y1="200" x2="400" y2="200"/>
+            <line x1="0" y1="300" x2="400" y2="300"/><line x1="0" y1="400" x2="400" y2="400"/>
+            <line x1="0" y1="500" x2="400" y2="500"/><line x1="0" y1="600" x2="400" y2="600"/>
+            <line x1="80" y1="0" x2="80" y2="700"/><line x1="160" y1="0" x2="160" y2="700"/>
+            <line x1="240" y1="0" x2="240" y2="700"/><line x1="320" y1="0" x2="320" y2="700"/>
+          </g>
+          <g stroke="#c6c6cd" stroke-width="1.5" opacity="0.15">
+            <path d="M0 250 L400 230"/><path d="M0 450 L400 420"/><path d="M120 0 L100 700"/>
+            <path d="M280 0 L300 700"/><path d="M50 150 L350 180"/><path d="M20 350 L380 370"/>
+          </g>
+        </svg>
+        <div class="absolute inset-0" style="background:radial-gradient(circle at 50% 50%, transparent 0%, #0f131d 85%)"></div>
+      </div>
+
+      <svg class="absolute inset-0 w-full h-full z-10" viewBox="0 0 400 700" xmlns="http://www.w3.org/2000/svg">
+        <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <path class="route-path" d="M100 620 L120 520 L280 500 L300 340 L150 290 L140 120" stroke="#3cddc7" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+        <circle cx="100" cy="620" r="7" fill="#3cddc7" filter="url(#glow)"/>
+        <circle cx="140" cy="120" r="9" fill="#3cddc7" class="pulse-ring" filter="url(#glow)"/>
+        <circle cx="300" cy="340" r="14" fill="#eb4141" fill-opacity="0.25" stroke="#eb4141" stroke-width="2"/>
+        <text x="318" y="337" fill="#eb4141" font-size="10" font-family="Inter">⚠ FLOOD</text>
+        <text x="108" y="640" fill="#3cddc7" font-size="9" font-family="Inter" opacity="0.8">YOUR LOCATION</text>
+        <text x="148" y="115" fill="#3cddc7" font-size="9" font-family="Inter" opacity="0.8">HORIZON SHELTER B</text>
+      </svg>
+
+      <div class="relative z-20 flex flex-col h-full pointer-events-none p-4">
+        <div class="flex justify-between items-start pointer-events-auto mt-1">
+          <div>
+            <h2 class="headline font-bold text-3xl tracking-tight text-on-surface">Safe Route</h2>
+            <p class="text-[10px] uppercase tracking-widest text-on-surface-variant mt-0.5">Status: Active Evacuation</p>
+          </div>
+          <div class="glass p-3 rounded-xl flex flex-col items-center">
+            <span class="headline font-black text-2xl text-primary">14</span>
+            <span class="text-[10px] uppercase text-on-surface-variant leading-tight">Min to<br/>Safety</span>
+          </div>
+        </div>
+
+        <div class="mt-3 pointer-events-auto">
+          <div class="bg-tertiary-container border-l-4 border-on-tertiary-container p-3 rounded-lg flex items-start gap-3">
+            <span class="material-symbols-outlined text-on-tertiary-container text-sm mt-0.5">warning</span>
+            <div>
+              <p class="headline font-bold text-xs text-on-tertiary-container uppercase tracking-tight">ON-THE-FLY REROUTING</p>
+              <p class="text-xs text-on-tertiary-container mt-0.5">Route changed: Flood detected at Magsaysay St.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex-grow"></div>
+
+        <div class="flex items-end justify-between pointer-events-auto mb-4">
+          <div class="glass p-4 rounded-xl w-2/3 max-w-xs border border-white border-opacity-5">
+            <div class="flex items-center gap-2 mb-2">
+              <div class="bg-primary-container p-1.5 rounded-lg">
+                <span class="material-symbols-outlined text-primary text-sm">turn_slight_right</span>
+              </div>
+              <span class="headline font-bold text-lg">200m</span>
+            </div>
+            <p class="text-xs text-on-surface leading-tight">Turn slight right toward <span class="text-primary font-bold">Horizon Shelter B</span></p>
+            <div class="mt-3 flex gap-1.5 flex-wrap">
+              <span class="bg-surface-highest px-2 py-0.5 rounded text-[10px] font-bold text-on-surface-variant uppercase">Avoiding: Flood</span>
+              <span class="bg-surface-highest px-2 py-0.5 rounded text-[10px] font-bold text-on-surface-variant uppercase">Paved</span>
+            </div>
+          </div>
+          <button onclick="triggerSOS()" class="bg-tertiary-container text-on-tertiary-container w-14 h-14 rounded-full flex flex-col items-center justify-center sos-glow border-2 active:scale-90 transition-transform" style="border-color:rgba(235,65,65,0.3)">
+            <span class="material-symbols-outlined text-2xl" style="font-variation-settings:'FILL' 1;">emergency</span>
+            <span class="text-[9px] font-black tracking-tighter">SOS</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== SCREEN: CHECKLIST (Go-Bag) ====== -->
+    <div id="screen-checklist" class="screen fade-in flex-col pb-32">
+      <section class="mx-4 mt-4 mb-6">
+        <div class="flex items-baseline justify-between mb-1.5">
+          <h1 class="headline font-bold text-3xl tracking-tight text-on-surface">Go-Bag Checklist</h1>
+          <span class="headline font-bold text-primary text-lg" id="checklist-pct-display">75% Prepared</span>
+        </div>
+        <div class="w-full h-1 bg-surface-highest rounded-full overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-primary to-primary-dim progress-bar" id="checklist-bar" style="width:75%"></div>
+        </div>
+        <p class="mt-3 text-sm text-on-surface-variant leading-relaxed">Your survival kit is optimized for <span class="text-primary font-medium">Household A-04</span> including critical items for infants.</p>
+      </section>
+
+      <div class="grid grid-cols-2 gap-3 mx-4 mb-5">
+        <div class="bg-surface-low p-4 rounded-xl border-l-2 flex flex-col justify-between" style="border-color:rgba(60,221,199,0.2)">
+          <div>
+            <span class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Badge Earned</span>
+            <h3 class="headline font-bold text-base text-on-surface mt-0.5">Preparedness Hero</h3>
+          </div>
+          <div class="mt-4 flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center badge-glow">
+              <span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings:'FILL' 1;">military_tech</span>
+            </div>
+            <div class="text-xs text-on-surface-variant italic">"Reliable in critical moments"</div>
+          </div>
+        </div>
+        <div class="bg-surface-low p-4 rounded-xl flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -right-3 -top-3 opacity-10">
+            <span class="material-symbols-outlined text-7xl text-primary">analytics</span>
+          </div>
+          <div>
+            <span class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Resilience Yield</span>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings:'FILL' 1;">diamond</span>
+              <h3 class="headline font-bold text-xl text-on-surface" id="xp-display">+1,450 XP</h3>
+            </div>
+          </div>
+          <button class="mt-3 bg-primary text-on-primary text-[10px] font-bold py-1.5 px-3 rounded hover:opacity-90 w-fit uppercase tracking-tighter">View Rankings</button>
+        </div>
+      </div>
+
+      <div class="mx-4 space-y-2">
+        <h2 class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold px-1 mb-3">Inventory Status</h2>
+        <div id="checklist-container" class="space-y-2"></div>
+      </div>
+
+      <div class="mx-4 mt-8 p-5 rounded-xl border" style="background:linear-gradient(135deg,#001c18,#0f131d); border-color:rgba(60,221,199,0.1)">
+        <h4 class="headline font-bold text-on-surface">Need missing items?</h4>
+        <p class="text-sm text-on-surface-variant mt-0.5 mb-3">The nearest "SafeHub" supply point has flashlights in stock.</p>
+        <button class="w-full bg-primary text-on-primary font-bold py-3 rounded flex items-center justify-center gap-2 active:scale-95 transition-transform text-sm uppercase tracking-wide">
+          <span class="material-symbols-outlined text-sm">directions</span>
+          LOCATE SUPPLIES
+        </button>
+      </div>
+    </div>
+
+    <!-- ====== SCREEN: BAYANIHAN (Community Report) ====== -->
+    <div id="screen-bayanihan" class="screen fade-in flex-col pb-32">
+      <!-- Header -->
+      <div class="mx-4 mt-4 mb-4 flex items-center justify-between">
+        <div>
+          <h2 class="headline font-bold text-2xl tracking-tight text-on-surface">Bayanihan Reporting</h2>
+          <p class="text-on-surface-variant text-xs mt-0.5">Real-time crowdsourced intelligence. Your report helps calibrate local flood defense systems.</p>
+        </div>
+        <span class="text-[10px] font-bold text-primary bg-primary-container px-2 py-0.5 rounded headline">LOCAL SCOUT</span>
+      </div>
+
+      <!-- Camera / Evidence Capture -->
+      <div class="mx-4 relative rounded-xl overflow-hidden mb-4" style="aspect-ratio:4/3; background:#0a0e18;">
+        <div class="absolute inset-0 flex items-center justify-center text-on-surface-variant opacity-20">
+          <span class="material-symbols-outlined text-6xl">photo_camera</span>
+        </div>
+        <div class="absolute inset-0 overflow-hidden">
+          <div class="absolute bottom-0 left-0 right-0 h-2/3 opacity-30" style="background:linear-gradient(180deg, transparent, rgba(60,100,140,0.8))"></div>
+          <div class="absolute left-0 right-0 h-0.5 bg-primary opacity-20 scan-line" style="position:absolute"></div>
+        </div>
+        <div class="absolute inset-0 flex flex-col justify-between p-4">
+          <div class="flex justify-between items-start">
+            <div class="glass p-2 rounded-lg flex items-center gap-1.5 border border-outline-variant border-opacity-20">
+              <span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container pulse-ring"></span>
+              <span class="text-[10px] font-bold tracking-widest text-on-tertiary-container uppercase">Live Sensor Active</span>
+            </div>
+            <div class="glass p-2 rounded-lg text-primary text-[10px] font-bold tracking-widest uppercase border border-outline-variant border-opacity-20">
+              GPS: 14.5995° N
+            </div>
+          </div>
+          <div class="self-center glass px-4 py-2.5 rounded-lg flex items-center gap-2.5 w-full" style="border:1px solid rgba(60,221,199,0.3)">
+            <span class="material-symbols-outlined text-primary" style="font-variation-settings:'FILL' 1;">waves</span>
+            <div>
+              <p class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest">AI analysis result</p>
+              <p class="text-primary headline font-bold text-sm">Water level detected: 1.2m</p>
+            </div>
+          </div>
+          <div class="flex justify-center items-center gap-7">
+            <button class="w-11 h-11 rounded-full glass flex items-center justify-center text-on-surface hover:text-primary transition-colors">
+              <span class="material-symbols-outlined text-sm">grid_view</span>
+            </button>
+            <button class="w-16 h-16 rounded-full border-3 border-on-surface p-1 active:scale-90 transition-transform" style="border:3px solid #dfe2f1;" onclick="capturePhoto()">
+              <div class="w-full h-full bg-white rounded-full"></div>
+            </button>
+            <button class="w-11 h-11 rounded-full glass flex items-center justify-center text-on-surface hover:text-primary transition-colors">
+              <span class="material-symbols-outlined text-sm">switch_camera</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Verify button + progress -->
+      <div class="mx-4 mb-3">
+        <button onclick="verifyWithAI()" id="verify-btn" class="w-full py-3.5 flex items-center justify-center gap-2.5 rounded active:scale-95 transition-transform font-bold" style="background:linear-gradient(135deg,#3cddc7,#009182)">
+          <span class="material-symbols-outlined text-on-primary" style="font-variation-settings:'FILL' 1;">analytics</span>
+          <span class="headline font-bold text-on-primary tracking-wide uppercase text-sm">Verify with AI</span>
+        </button>
+        <!-- AI Progress (hidden by default) -->
+        <div id="ai-progress-section" class="hidden mt-3 bg-surface-low p-4 rounded-xl">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-[10px] font-bold text-primary uppercase tracking-widest ai-analyzing">AI Verification Progress</span>
+            <span class="text-[10px] text-on-surface-variant" id="ai-pct-label">0%</span>
+          </div>
+          <div class="w-full h-1.5 bg-surface-highest rounded-full overflow-hidden mb-3">
+            <div class="h-full bg-primary rounded-full verify-bar" id="verify-bar" style="width:0%"></div>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div class="bg-surface-highest p-2 rounded-lg text-center">
+              <p class="text-[9px] text-on-surface-variant uppercase tracking-tighter mb-1">Est. Depth</p>
+              <p class="text-primary font-bold text-sm headline" id="ai-depth">—</p>
+            </div>
+            <div class="bg-surface-highest p-2 rounded-lg text-center">
+              <p class="text-[9px] text-on-surface-variant uppercase tracking-tighter mb-1">Confidence</p>
+              <p class="text-on-surface font-bold text-xs headline" id="ai-conf">—</p>
+            </div>
+            <div class="bg-surface-highest p-2 rounded-lg text-center">
+              <p class="text-[9px] text-on-surface-variant uppercase tracking-tighter mb-1">Category</p>
+              <p class="text-primary font-bold text-xs headline" id="ai-cat">—</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scout Rank -->
+      <div class="mx-4 mb-3 bg-surface-low rounded-xl p-4 border" style="border-color:rgba(60,221,199,0.1)">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Your Scout Rank</span>
+          <span class="material-symbols-outlined text-primary text-sm">verified</span>
+        </div>
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary" style="font-variation-settings:'FILL' 1;">military_tech</span>
+          </div>
+          <div>
+            <p class="font-bold text-on-surface text-sm">Level 12 Specialist</p>
+            <p class="text-[10px] text-on-surface-variant">Top 5% in Sector 04</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div><p class="headline font-black text-on-surface text-lg">42</p><p class="text-[9px] text-on-surface-variant uppercase">Reports</p></div>
+          <div><p class="headline font-black text-on-surface text-lg">1.2k</p><p class="text-[9px] text-on-surface-variant uppercase">Verified</p></div>
+          <div><p class="headline font-black text-primary text-lg">850</p><p class="text-[9px] text-on-surface-variant uppercase">Impact</p></div>
+        </div>
+      </div>
+
+      <!-- Incident type + description -->
+      <div class="mx-4 space-y-3">
+        <div class="bg-surface-low p-4 rounded-lg">
+          <label class="block text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-3">Incident Type</label>
+          <div class="grid grid-cols-3 gap-2" id="incident-types">
+            <button onclick="selectIncident(this,'Flood')" class="incident-type-btn bg-surface-highest text-on-surface-variant py-2 px-1 rounded text-[10px] font-bold uppercase text-center hover:bg-primary hover:text-on-primary transition-all active:scale-95">
+              <span class="material-symbols-outlined text-sm block mb-0.5">waves</span>Flood
+            </button>
+            <button onclick="selectIncident(this,'Landslide')" class="incident-type-btn bg-surface-highest text-on-surface-variant py-2 px-1 rounded text-[10px] font-bold uppercase text-center hover:bg-primary hover:text-on-primary transition-all active:scale-95">
+              <span class="material-symbols-outlined text-sm block mb-0.5">landslide</span>Landslide
+            </button>
+            <button onclick="selectIncident(this,'Obstruction')" class="incident-type-btn bg-surface-highest text-on-surface-variant py-2 px-1 rounded text-[10px] font-bold uppercase text-center hover:bg-primary hover:text-on-primary transition-all active:scale-95">
+              <span class="material-symbols-outlined text-sm block mb-0.5">dangerous</span>Block
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-surface-low p-4 rounded-lg">
+          <label class="block text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-2">Incident Description</label>
+          <textarea id="incident-desc" class="w-full bg-surface-highest border-none rounded text-on-surface placeholder-outline focus:ring-1 focus:ring-primary text-sm py-2.5 px-3 min-h-20 resize-none focus:outline-none" placeholder="Describe the severity, blockage, or immediate threats..."></textarea>
+        </div>
+
+        <div class="bg-surface-low p-4 rounded-lg flex items-center justify-between border-l-2 border-primary">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-base" style="font-variation-settings:'FILL' 1;">military_tech</span>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-on-surface">Reward Summary</h4>
+              <p class="text-xs text-on-surface-variant">Earn 50 Resilience Points for verifying street-level data</p>
+            </div>
+          </div>
+          <div class="text-right">
+            <span class="text-primary headline font-black text-xl">+50</span>
+            <p class="text-[8px] text-on-surface-variant uppercase tracking-tighter">pts</p>
+          </div>
+        </div>
+
+        <button onclick="submitReport()" class="w-full py-3.5 bg-surface-highest border border-outline-variant border-opacity-30 text-on-surface font-bold uppercase tracking-widest text-sm hover:bg-surface-bright transition-colors rounded active:scale-95">
+          Submit Bayanihan Report
+        </button>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="mx-4 mt-5">
+        <h3 class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mb-3">Recent Bayanihan Activity</h3>
+        <div class="space-y-2" id="recent-bayanihan">
+          <div class="bg-surface-low p-3 rounded-lg flex items-start gap-3">
+            <div class="w-8 h-8 bg-primary-container rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+              <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings:'FILL' 1;">waves</span>
+            </div>
+            <div class="flex-1">
+              <p class="text-sm font-bold text-on-surface">Flood Level Spike</p>
+              <p class="text-xs text-on-surface-variant">Verified by 4 neighbors in Marikina Heights.</p>
+            </div>
+            <span class="text-[10px] text-on-surface-variant whitespace-nowrap">2 MINS AGO</span>
+          </div>
+          <div class="bg-surface-low p-3 rounded-lg flex items-start gap-3">
+            <div class="w-8 h-8 bg-surface-highest rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+              <span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings:'FILL' 1;">landscape</span>
+            </div>
+            <div class="flex-1">
+              <p class="text-sm font-bold text-on-surface">Slope Instability</p>
+              <p class="text-xs text-on-surface-variant">Visual report logged for Antipolo hillsides.</p>
+            </div>
+            <span class="text-[10px] text-on-surface-variant whitespace-nowrap">14 MINS AGO</span>
+          </div>
+          <div class="bg-surface-low p-3 rounded-lg flex items-start gap-3">
+            <div class="w-8 h-8 bg-surface-highest rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+              <span class="material-symbols-outlined text-on-tertiary-container text-sm" style="font-variation-settings:'FILL' 1;">warning</span>
+            </div>
+            <div class="flex-1">
+              <p class="text-sm font-bold text-on-surface">Obstruction Detected</p>
+              <p class="text-xs text-on-surface-variant">Fallen utility pole on Taft Ave bypass.</p>
+            </div>
+            <span class="text-[10px] text-on-surface-variant whitespace-nowrap">42 MINS AGO</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nearby Incidents Map placeholder -->
+      <div class="mx-4 mt-4 mb-2">
+        <h3 class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mb-3">Nearby Incidents</h3>
+        <div class="rounded-xl overflow-hidden relative" style="height:120px; background:#0a0e18;">
+          <svg class="w-full h-full opacity-30" viewBox="0 0 300 120">
+            <g stroke="#3cddc7" stroke-width="0.5" opacity="0.4">
+              <line x1="0" y1="40" x2="300" y2="40"/><line x1="0" y1="80" x2="300" y2="80"/>
+              <line x1="75" y1="0" x2="75" y2="120"/><line x1="150" y1="0" x2="150" y2="120"/><line x1="225" y1="0" x2="225" y2="120"/>
+            </g>
+            <g stroke="#c6c6cd" stroke-width="1" opacity="0.2">
+              <path d="M0 60 L300 55"/><path d="M100 0 L90 120"/><path d="M200 0 L210 120"/>
+            </g>
+          </svg>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-4 h-4 rounded-full bg-on-tertiary-container opacity-80 pulse-ring" style="position:absolute;left:48%;top:40%;"></div>
+          </div>
+          <div class="absolute bottom-2 left-3 right-3 flex justify-between">
+            <div class="bg-surface-lowest bg-opacity-80 px-2 py-1 rounded text-[9px] text-on-surface">Quezon Ave Block 4 <span class="text-secondary ml-1">In Progress</span></div>
+            <div class="bg-surface-lowest bg-opacity-80 px-2 py-1 rounded text-[9px] text-on-surface">E. Rodriguez Sr. <span class="text-primary ml-1">Resolved</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Success Toast -->
+      <div id="report-toast" class="hidden mx-4 mt-3 p-4 bg-primary-container border border-primary border-opacity-30 rounded-lg flex items-center gap-3">
+        <span class="material-symbols-outlined text-primary" style="font-variation-settings:'FILL' 1;">check_circle</span>
+        <div>
+          <p class="text-sm font-bold text-primary">Report Submitted!</p>
+          <p class="text-xs text-on-surface-variant">+50 Resilience Points added</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== SCREEN: PROFILE ====== -->
+    <div id="screen-profile" class="screen fade-in flex-col pb-32">
+      <!-- Profile Hero -->
+      <div class="mx-4 mt-4 mb-5 p-5 rounded-xl relative overflow-hidden" style="background:linear-gradient(135deg,#001c18,#171b26)">
+        <div class="absolute -right-6 -bottom-6 opacity-10">
+          <span class="material-symbols-outlined text-9xl text-primary">shield</span>
+        </div>
+        <div class="flex items-center gap-4 mb-4">
+          <div class="w-16 h-16 rounded-full profile-avatar flex items-center justify-center flex-shrink-0 badge-glow">
+            <span class="headline font-black text-2xl text-on-primary">JD</span>
+          </div>
+          <div>
+            <h2 class="headline font-bold text-xl text-on-surface">Juan dela Cruz</h2>
+            <p class="text-xs text-on-surface-variant">Sector 04 · Metro Manila</p>
+            <div class="flex items-center gap-1.5 mt-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+              <span class="text-[10px] text-primary font-bold uppercase tracking-widest">LOCAL SCOUT</span>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="bg-surface-highest bg-opacity-40 p-2.5 rounded-lg">
+            <p class="headline font-black text-xl text-primary" id="profile-rp">850</p>
+            <p class="text-[9px] text-on-surface-variant uppercase tracking-tighter">RP Total</p>
+          </div>
+          <div class="bg-surface-highest bg-opacity-40 p-2.5 rounded-lg">
+            <p class="headline font-black text-xl text-on-surface">42</p>
+            <p class="text-[9px] text-on-surface-variant uppercase tracking-tighter">Reports</p>
+          </div>
+          <div class="bg-surface-highest bg-opacity-40 p-2.5 rounded-lg">
+            <p class="headline font-black text-xl text-on-surface">1.2k</p>
+            <p class="text-[9px] text-on-surface-variant uppercase tracking-tighter">Verified</p>
+          </div>
+        </div>
+        <!-- XP Bar -->
+        <div class="mt-4">
+          <div class="flex justify-between mb-1">
+            <span class="text-[10px] text-on-surface-variant">Progress to SECTOR GUARDIAN</span>
+            <span class="text-[10px] text-primary">850/1200</span>
+          </div>
+          <div class="w-full h-1 bg-surface-highest rounded-full">
+            <div class="h-full bg-primary rounded-full" style="width:70%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Language Preference -->
+      <div class="mx-4 mb-4">
+        <h3 class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mb-3">Language Preference</h3>
+        <div class="bg-surface-low p-4 rounded-xl">
+          <p class="text-xs text-on-surface-variant mb-3">Ligtas AI responds in your selected language</p>
+          <div class="grid grid-cols-3 gap-2" id="lang-selector">
+            <button onclick="setLangProfile('Tagalog')" class="lang-btn py-2.5 rounded-lg text-[10px] font-bold uppercase tracking-wide transition-all bg-primary text-on-primary" data-lang="Tagalog">
+              🇵🇭 Tagalog
+            </button>
+            <button onclick="setLangProfile('English')" class="lang-btn py-2.5 rounded-lg text-[10px] font-bold uppercase tracking-wide transition-all bg-surface-highest text-on-surface-variant" data-lang="English">
+              🇺🇸 English
+            </button>
+            <button onclick="setLangProfile('Hiligaynon')" class="lang-btn py-2.5 rounded-lg text-[10px] font-bold uppercase tracking-wide transition-all bg-surface-highest text-on-surface-variant" data-lang="Hiligaynon">
+              🏝 Hiligaynon
+            </button>
+          </div>
+          <p class="text-[10px] text-on-surface-variant mt-3">Current: <span class="text-primary font-bold" id="current-lang-display">Tagalog</span></p>
+        </div>
+      </div>
+
+      <!-- Earned Badges -->
+      <div class="mx-4 mb-4">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Earned Badges</h3>
+          <span class="text-[10px] text-primary">Top 5% in Sector 04</span>
+        </div>
+        <div class="grid grid-cols-3 gap-3" id="badges-grid"></div>
+      </div>
+
+      <!-- Locked Badges -->
+      <div class="mx-4 mb-4">
+        <h3 class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mb-3">Locked Badges</h3>
+        <div class="grid grid-cols-3 gap-3" id="locked-badges-grid"></div>
+      </div>
+
+      <!-- Settings -->
+      <div class="mx-4">
+        <h3 class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mb-3">Settings</h3>
+        <div class="bg-surface-low rounded-xl overflow-hidden">
+          <div class="p-3.5 flex items-center justify-between border-b border-outline-variant border-opacity-20">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-on-surface-variant text-lg">notifications</span>
+              <span class="text-sm text-on-surface">Emergency Alerts</span>
+            </div>
+            <div class="w-10 h-5 bg-primary rounded-full relative p-0.5 cursor-pointer">
+              <div class="w-4 h-4 bg-on-primary rounded-full ml-auto"></div>
+            </div>
+          </div>
+          <div class="p-3.5 flex items-center justify-between border-b border-outline-variant border-opacity-20">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-on-surface-variant text-lg">wifi_off</span>
+              <span class="text-sm text-on-surface">Offline Data Cache</span>
+            </div>
+            <span class="text-[10px] text-primary font-bold">ACTIVE</span>
+          </div>
+          <div class="p-3.5 flex items-center justify-between border-b border-outline-variant border-opacity-20">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-on-surface-variant text-lg">location_on</span>
+              <span class="text-sm text-on-surface">Location Sharing</span>
+            </div>
+            <div class="w-10 h-5 bg-primary rounded-full relative p-0.5 cursor-pointer">
+              <div class="w-4 h-4 bg-on-primary rounded-full ml-auto"></div>
+            </div>
+          </div>
+          <div class="p-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-on-surface-variant text-lg">group</span>
+              <span class="text-sm text-on-surface">Household: A-04</span>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_right</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end screens-container -->
+
+  <!-- ====== BOTTOM NAV (PDF design: ASK with chat icon, Routes, Go-Bag, Bayanihan, Profile) ====== -->
+  <nav class="flex-shrink-0 flex justify-around items-center px-2 pb-5 pt-2 bg-surface-low z-50 rounded-t-xl" id="bottom-nav" style="box-shadow:0 -1px 0 rgba(255,255,255,0.04)">
+    <!-- ASK (special button with gradient, chat icon) -->
+    <button onclick="switchTab('ask')" class="nav-item flex flex-col items-center justify-center px-2 py-1 rounded-xl transition-all relative" data-tab="ask">
+      <div id="ask-nav-icon" class="w-10 h-10 nav-ask-btn rounded-xl flex items-center justify-center mb-0.5 transition-all">
+        <span class="material-symbols-outlined text-on-primary text-xl" style="font-variation-settings:'FILL' 1;">chat</span>
+      </div>
+      <span class="font-bold text-[9px] uppercase tracking-wider text-primary">ASK</span>
+    </button>
+    <button onclick="switchTab('routes')" class="nav-item flex flex-col items-center justify-center px-2 py-1 rounded-lg transition-all" data-tab="routes">
+      <span class="material-symbols-outlined text-xl">explore</span>
+      <span class="font-bold text-[9px] uppercase tracking-wider mt-0.5">Routes</span>
+    </button>
+    <button onclick="switchTab('checklist')" class="nav-item flex flex-col items-center justify-center px-2 py-1 rounded-lg transition-all" data-tab="checklist">
+      <span class="material-symbols-outlined text-xl">inventory_2</span>
+      <span class="font-bold text-[9px] uppercase tracking-wider mt-0.5">Go-Bag</span>
+    </button>
+    <button onclick="switchTab('bayanihan')" class="nav-item flex flex-col items-center justify-center px-2 py-1 rounded-lg transition-all" data-tab="bayanihan">
+      <span class="material-symbols-outlined text-xl">groups</span>
+      <span class="font-bold text-[9px] uppercase tracking-wider mt-0.5">Bayanihan</span>
+    </button>
+    <button onclick="switchTab('profile')" class="nav-item flex flex-col items-center justify-center px-2 py-1 rounded-lg transition-all" data-tab="profile">
+      <span class="material-symbols-outlined text-xl">account_circle</span>
+      <span class="font-bold text-[9px] uppercase tracking-wider mt-0.5">Profile</span>
+    </button>
+  </nav>
+
+  <!-- SOS Modal -->
+  <div id="sos-modal" class="hidden absolute inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70">
+    <div class="bg-tertiary-container border-2 m-6 p-6 rounded-xl text-center" style="border-color:rgba(235,65,65,0.5)">
+      <span class="material-symbols-outlined text-5xl text-on-tertiary-container mb-3 block" style="font-variation-settings:'FILL' 1;">emergency</span>
+      <h2 class="headline font-black text-xl text-on-tertiary-container mb-1">SOS ACTIVATED</h2>
+      <p class="text-sm text-on-tertiary-container mb-1">Sending your location to:</p>
+      <p class="headline font-bold text-on-tertiary-container mb-4">NDRRMC · Brgy. Rescue · Family</p>
+      <p class="text-xs text-on-tertiary-container opacity-70 mb-4">GPS: 14.5995° N, 120.9842° E</p>
+      <button onclick="closeSOS()" class="w-full py-3 bg-on-tertiary-container text-surface-lowest font-bold rounded uppercase tracking-widest text-sm">Cancel SOS</button>
+    </div>
+  </div>
+
+  <!-- Battery Modal -->
+  <div id="battery-modal" class="hidden absolute inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70" onclick="closeBattery()">
+    <div class="bg-surface-low border border-primary border-opacity-20 m-6 p-5 rounded-xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="headline font-bold text-on-surface">Battery Saver</h3>
+        <span class="material-symbols-outlined text-primary text-xl">battery_saver</span>
+      </div>
+      <div class="space-y-2.5">
+        <div class="bg-surface-lowest p-3 rounded-lg flex items-center justify-between">
+          <span class="text-sm text-on-surface">Low-Power Mode</span>
+          <div class="w-10 h-5 bg-primary rounded-full relative p-0.5 cursor-pointer">
+            <div class="w-4 h-4 bg-on-primary rounded-full ml-auto"></div>
+          </div>
+        </div>
+        <div class="bg-surface-lowest p-3 rounded-lg flex items-center justify-between">
+          <span class="text-sm text-on-surface">Offline Data Cache</span>
+          <span class="text-[10px] text-primary font-bold">ACTIVE</span>
+        </div>
+        <div class="bg-surface-lowest p-3 rounded-lg flex items-center justify-between">
+          <span class="text-sm text-on-surface">Background Sync</span>
+          <span class="text-[10px] text-on-surface-variant font-bold">15 MIN</span>
+        </div>
+      </div>
+      <button onclick="closeBattery()" class="w-full mt-4 py-2.5 bg-primary text-on-primary font-bold rounded text-sm uppercase tracking-widest">Done</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ===========================
+// STATE
+// ===========================
+let currentTab = 'ask';
+let resilencePoints = 850;
+let offlineMode = false;
+let selectedIncidentType = null;
+let currentLang = 'Tagalog';
+
+const checklistItems = [
+  { id: 1, name: 'Diapers/Milk', desc: '7-day emergency supply', icon: 'child_care', rp: 250, checked: true, tag: 'Profile Match' },
+  { id: 2, name: 'Flashlight', desc: 'High-lumen waterproof LED', icon: 'flashlight_on', rp: 150, checked: false },
+  { id: 3, name: 'Batteries', desc: 'AA & AAA Lithium spares', icon: 'battery_charging_full', rp: 100, checked: true },
+  { id: 4, name: 'Whistle', desc: 'High-decibel signal device', icon: 'campaign', rp: 150, checked: true },
+  { id: 5, name: 'First Aid Kit', desc: 'Trauma-ready medical supplies', icon: 'medical_services', rp: 400, checked: true },
+  { id: 6, name: 'Water (3L/person)', desc: '72-hour supply', icon: 'water_drop', rp: 200, checked: false },
+  { id: 7, name: 'Emergency Rations', desc: 'Non-perishable 3-day supply', icon: 'lunch_dining', rp: 200, checked: false },
+  { id: 8, name: 'Power Bank', desc: '20,000mAh solar charger', icon: 'solar_power', rp: 300, checked: true },
+];
+
+const earnedBadges = [
+  { name: 'Flood Awareness', icon: 'waves', color: '#3cddc7', bg: '#001c18' },
+  { name: 'Preparedness Hero', icon: 'military_tech', color: '#3cddc7', bg: '#001c18' },
+  { name: 'First Responder', icon: 'local_hospital', color: '#ffb95f', bg: '#2a1700' },
+  { name: 'Community Scout', icon: 'groups', color: '#3cddc7', bg: '#001c18' },
+];
+
+const lockedBadges = [
+  { name: 'Sector Guardian', icon: 'shield', color: '#45464d', bg: '#171b26' },
+  { name: 'Night Operator', icon: 'nights_stay', color: '#45464d', bg: '#171b26' },
+  { name: 'Bayanihan Hero', icon: 'handshake', color: '#45464d', bg: '#171b26' },
+];
+
+const chatResponses = {
+  'Ano ang pinakamalapit na ligtas na daan?': {
+    text: 'Batay sa iyong lokasyon sa <span class="text-primary font-bold">Pasig City</span>, narito ang mga ligtas na ruta:',
+    cards: [
+      { label: 'PINAKAMALAPIT', value: 'C. Raymundo Ave', icon: 'navigation', color: 'text-primary' },
+      { label: 'IWASAN', value: 'E. Rodriguez Jr.', icon: 'warning', color: 'text-secondary' },
+    ],
+    extra: 'SAFE ZONE: 1.2KM',
+    buttons: ['ITURO ANG DAAN', 'IPADALA SA IBA'],
+  },
+  'Mayroon ba akong kailangang dalhin mula sa aking Go-Bag?': {
+    text: 'Ayon sa iyong checklist, may <span class="text-on-tertiary-container font-bold">3 missing items</span> sa iyong Go-Bag:',
+    list: ['🔦 Flashlight', '💧 Water (3L/person)', '🍱 Emergency Rations'],
+    extra: 'Ang SafeHub sa Cainta ay may stock ng mga ito.',
+  },
+  'Anong flood level ang kasalukuyan sa aking area?': {
+    text: 'Ang kasalukuyang flood level sa inyong lugar:',
+    status: { level: 'WARNING LEVEL 2', area: 'Magsaysay St. at Caruncho Ave.', depth: '0.8m - 1.2m', color: '#eb4141' },
+    extra: 'Inirerekomenda ang immediate evacuation sa mga low-lying areas.',
+  },
+  default: {
+    text: 'Naiintindihan ko ang iyong concern. Narito ang mga maaari kitang matulungan:\n\n• Hanapin ang pinakamalapit na evacuation center\n• I-check ang iyong Go-Bag checklist\n• I-report ang isang flood incident\n• Makipag-ugnayan sa local rescue teams\n\nMaari mo akong tanungin sa Tagalog, English, o Hiligaynon.',
+  }
+};
+
+// ===========================
+// NAV
+// ===========================
+function switchTab(tab) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  
+  // Map ask-chat to its screen
+  const screenId = `screen-${tab}`;
+  const screen = document.getElementById(screenId);
+  if (screen) {
+    screen.classList.add('active');
+    document.getElementById('screens-container').scrollTop = 0;
+  }
+  
+  currentTab = tab;
+  
+  // Update bottom nav (ask-chat maps to ask tab)
+  const navTab = tab === 'ask-chat' ? 'ask' : tab;
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    const t = btn.getAttribute('data-tab');
+    const icon = btn.querySelector('.material-symbols-outlined:not(.text-on-primary)');
+    const label = btn.querySelector('span:last-child');
+    const askIcon = document.getElementById('ask-nav-icon');
+    
+    if (t === navTab) {
+      if (t === 'ask') {
+        btn.classList.add('text-primary');
+        btn.classList.remove('text-on-surface-variant', 'opacity-60');
+        if (askIcon) askIcon.style.filter = 'brightness(1.1)';
+      } else {
+        btn.classList.add('text-primary', 'bg-primary-container');
+        btn.classList.remove('text-on-surface-variant', 'opacity-60');
+      }
+    } else {
+      if (t === 'ask') {
+        btn.classList.remove('text-primary');
+      } else {
+        btn.classList.remove('text-primary', 'bg-primary-container');
+        btn.classList.add('text-on-surface-variant', 'opacity-60');
+      }
+    }
+  });
+
+  // Show badge indicator on profile
+  document.getElementById('badge-indicator').classList.toggle('hidden', navTab !== 'profile');
+}
+
+// ===========================
+// LANGUAGE
+// ===========================
+function setLang(lang) {
+  currentLang = lang;
+  // Update chat header buttons
+  ['tagalog','english','hiligaynon'].forEach(l => {
+    const btn = document.getElementById('lang-' + l);
+    if (btn) {
+      if (l === lang.toLowerCase()) {
+        btn.className = 'text-[10px] bg-primary-container text-primary px-2 py-0.5 rounded font-bold transition-all';
+      } else {
+        btn.className = 'text-[10px] bg-surface-highest text-on-surface-variant px-2 py-0.5 rounded font-bold transition-all';
+      }
+    }
+  });
+  // Sync profile language selector
+  updateProfileLangUI();
+  showRPNotification('Language: ' + lang);
+}
+
+function setLangProfile(lang) {
+  setLang(lang);
+}
+
+function updateProfileLangUI() {
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    if (btn.getAttribute('data-lang') === currentLang) {
+      btn.className = 'lang-btn py-2.5 rounded-lg text-[10px] font-bold uppercase tracking-wide transition-all bg-primary text-on-primary';
+    } else {
+      btn.className = 'lang-btn py-2.5 rounded-lg text-[10px] font-bold uppercase tracking-wide transition-all bg-surface-highest text-on-surface-variant';
+    }
+  });
+  const disp = document.getElementById('current-lang-display');
+  if (disp) disp.textContent = currentLang;
+}
+
+// ===========================
+// CHECKLIST
+// ===========================
+function renderChecklist() {
+  const container = document.getElementById('checklist-container');
+  container.innerHTML = checklistItems.map(item => `
+    <div class="checklist-item bg-surface-low hover:bg-surface-high transition-colors p-3.5 rounded-lg flex items-center justify-between ${item.checked ? 'checked' : ''}" id="ci-${item.id}">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded flex items-center justify-center ${item.checked ? 'bg-primary-container border border-primary border-opacity-10' : 'bg-surface-highest'}">
+          <span class="material-symbols-outlined text-sm ${item.checked ? 'text-primary' : 'text-on-surface-variant'}">${item.icon}</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h4 class="font-medium text-sm text-on-surface ${item.checked ? 'line-through' : ''}">${item.name}</h4>
+            ${item.tag ? `<span class="text-[8px] bg-secondary-container bg-opacity-20 text-secondary px-1 py-0.5 rounded border border-secondary border-opacity-20 font-bold uppercase">${item.tag}</span>` : ''}
+          </div>
+          <p class="text-[11px] text-on-surface-variant mt-0.5">${item.desc}</p>
+        </div>
+      </div>
+      <div class="flex flex-col items-end gap-0.5 cursor-pointer" onclick="toggleCheck(${item.id})">
+        <span class="material-symbols-outlined text-xl check-icon ${item.checked ? 'text-primary' : 'text-outline hover:text-primary transition-colors'}" ${item.checked ? "style=\"font-variation-settings:'FILL' 1;\"" : ''}>${item.checked ? 'check_circle' : 'radio_button_unchecked'}</span>
+        ${item.checked ? `<span class="text-[9px] text-primary-dim font-mono">+${item.rp} RP</span>` : ''}
+      </div>
+    </div>
+  `).join('');
+  updateChecklistProgress();
+}
+
+function toggleCheck(id) {
+  const item = checklistItems.find(i => i.id === id);
+  if (!item) return;
+  item.checked = !item.checked;
+  if (item.checked) {
+    resilencePoints += item.rp;
+    addLog(`${item.name} packed! +${item.rp} RP`);
+    showRPNotification(`+${item.rp} RP`);
+  } else {
+    resilencePoints -= item.rp;
+  }
+  updateRPDisplays();
+  renderChecklist();
+}
+
+function updateChecklistProgress() {
+  const total = checklistItems.length;
+  const checked = checklistItems.filter(i => i.checked).length;
+  const pct = Math.round((checked / total) * 100);
+  const pctDisp = document.getElementById('checklist-pct-display');
+  if (pctDisp) pctDisp.textContent = `${pct}% Prepared`;
+  const pctHome = document.getElementById('checklist-pct-home');
+  if (pctHome) pctHome.textContent = pct;
+  const bar = document.getElementById('checklist-bar');
+  if (bar) bar.style.width = pct + '%';
+}
+
+function updateRPDisplays() {
+  const formatted = resilencePoints.toLocaleString();
+  ['rp-display', 'profile-rp'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = formatted;
+  });
+}
+
+function showRPNotification(text) {
+  const notif = document.createElement('div');
+  notif.className = 'absolute top-16 right-4 z-50 bg-primary text-on-primary px-3 py-1.5 rounded font-bold text-sm headline fade-in';
+  notif.textContent = text;
+  document.getElementById('app').appendChild(notif);
+  setTimeout(() => notif.remove(), 2000);
+}
+
+// ===========================
+// BADGES
+// ===========================
+function renderBadges() {
+  const grid = document.getElementById('badges-grid');
+  if (!grid) return;
+  grid.innerHTML = earnedBadges.map(b => `
+    <div class="p-3 rounded-xl flex flex-col items-center text-center cursor-pointer hover:bg-surface-high transition-colors" style="background:${b.bg}">
+      <div class="w-12 h-12 rounded-full flex items-center justify-center mb-2 badge-glow" style="background:${b.bg}; border:1px solid ${b.color}33">
+        <span class="material-symbols-outlined text-xl" style="color:${b.color};font-variation-settings:'FILL' 1;">${b.icon}</span>
+      </div>
+      <p class="text-[10px] font-bold text-on-surface leading-tight">${b.name}</p>
+    </div>
+  `).join('');
+
+  const locked = document.getElementById('locked-badges-grid');
+  if (!locked) return;
+  locked.innerHTML = lockedBadges.map(b => `
+    <div class="p-3 rounded-xl flex flex-col items-center text-center opacity-40" style="background:${b.bg}">
+      <div class="w-12 h-12 rounded-full flex items-center justify-center mb-2 bg-surface-highest">
+        <span class="material-symbols-outlined text-xl text-outline">lock</span>
+      </div>
+      <p class="text-[10px] font-bold text-on-surface-variant leading-tight">${b.name}</p>
+    </div>
+  `).join('');
+}
+
+// ===========================
+// CHAT
+// ===========================
+function sendChat() {
+  const input = document.getElementById('chat-input');
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value = '';
+  // Switch to chat screen if on home
+  if (currentTab === 'ask') switchTab('ask-chat');
+  appendUserMessage(msg);
+  
+  const typingInline = document.createElement('div');
+  typingInline.id = 'inline-typing';
+  typingInline.className = 'flex gap-3 chat-bubble-in';
+  typingInline.innerHTML = `
+    <div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center flex-shrink-0">
+      <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings:'FILL' 1;">smart_toy</span>
+    </div>
+    <div class="bg-surface-low px-4 py-3 rounded-xl rounded-tl-none flex items-center gap-1.5">
+      <div class="w-1.5 h-1.5 bg-primary rounded-full typing-dot"></div>
+      <div class="w-1.5 h-1.5 bg-primary rounded-full typing-dot"></div>
+      <div class="w-1.5 h-1.5 bg-primary rounded-full typing-dot"></div>
+    </div>`;
+  document.getElementById('chat-messages').appendChild(typingInline);
+  scrollChat();
+
+  setTimeout(() => {
+    typingInline.remove();
+    appendAIResponse(msg);
+  }, 1400);
+}
+
+function quickChat(msg) {
+  if (currentTab !== 'ask-chat') switchTab('ask-chat');
+  document.getElementById('chat-input').value = msg;
+  sendChat();
+}
+
+function appendUserMessage(msg) {
+  const messages = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'flex justify-end gap-2 chat-bubble-in';
+  div.innerHTML = `
+    <div class="max-w-xs">
+      <div class="bg-primary text-on-primary px-4 py-2.5 rounded-xl rounded-tr-none text-sm font-medium">${msg}</div>
+      <span class="text-[10px] text-on-surface-variant mt-1 block text-right">YOU • JUST NOW</span>
+    </div>
+    <div class="w-6 h-6 rounded bg-surface-highest flex items-center justify-center flex-shrink-0 mt-1">
+      <span class="material-symbols-outlined text-xs text-on-surface-variant">person</span>
+    </div>`;
+  messages.appendChild(div);
+  scrollChat();
+}
+
+function appendAIResponse(userMsg) {
+  const messages = document.getElementById('chat-messages');
+  const resp = chatResponses[userMsg] || chatResponses.default;
+  
+  let html = `<div class="text-sm text-on-surface leading-relaxed">${resp.text}</div>`;
+  
+  if (resp.cards) {
+    html += `<div class="mt-2 space-y-1.5">`;
+    resp.cards.forEach(c => {
+      html += `<div class="bg-surface-highest rounded-lg p-2.5 flex items-center gap-2">
+        <span class="material-symbols-outlined text-sm ${c.color}">${c.icon}</span>
+        <div><p class="text-[9px] text-on-surface-variant uppercase tracking-widest">${c.label}</p>
+        <p class="font-bold text-sm text-on-surface">${c.value}</p></div>
+      </div>`;
+    });
+    html += `</div>`;
+  }
+  
+  if (resp.list) {
+    html += `<ul class="mt-2 space-y-1">` + resp.list.map(i => `<li class="text-xs text-on-surface bg-surface-highest px-3 py-1.5 rounded">${i}</li>`).join('') + `</ul>`;
+  }
+  
+  if (resp.status) {
+    html += `<div class="mt-2 bg-tertiary-container p-3 rounded-lg">
+      <p class="font-bold text-xs" style="color:${resp.status.color}">${resp.status.level}</p>
+      <p class="text-xs text-on-surface mt-1">${resp.status.area}</p>
+      <p class="text-xs text-on-surface-variant">Depth: ${resp.status.depth}</p>
+    </div>`;
+  }
+  
+  if (resp.extra) {
+    html += `<p class="text-[11px] text-on-surface-variant mt-2 bg-surface-lowest px-3 py-1.5 rounded">${resp.extra}</p>`;
+  }
+  
+  if (resp.buttons) {
+    html += `<div class="mt-2 flex gap-2">` + resp.buttons.map(b => 
+      `<button class="flex-1 py-2 bg-primary text-on-primary rounded text-[10px] font-bold uppercase tracking-wide active:scale-95 transition-transform">${b}</button>`
+    ).join('') + `</div>`;
+  }
+  
+  const div = document.createElement('div');
+  div.className = 'flex gap-3 chat-bubble-in';
+  div.innerHTML = `
+    <div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center flex-shrink-0">
+      <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings:'FILL' 1;">smart_toy</span>
+    </div>
+    <div class="flex-1">
+      <div class="bg-surface-low p-3 rounded-xl rounded-tl-none">${html}</div>
+      <span class="text-[10px] text-on-surface-variant mt-1 block">LIGTAS ASSISTANT • NOW</span>
+    </div>`;
+  messages.appendChild(div);
+  scrollChat();
+  
+  resilencePoints += 5;
+  updateRPDisplays();
+}
+
+function scrollChat() {
+  const msgs = document.getElementById('chat-messages');
+  setTimeout(() => { msgs.scrollTop = msgs.scrollHeight; }, 100);
+}
+
+// ===========================
+// BAYANIHAN / REPORT
+// ===========================
+function selectIncident(btn, type) {
+  document.querySelectorAll('.incident-type-btn').forEach(b => {
+    b.classList.remove('bg-primary', 'text-on-primary');
+    b.classList.add('bg-surface-highest', 'text-on-surface-variant');
+  });
+  btn.classList.add('bg-primary', 'text-on-primary');
+  btn.classList.remove('bg-surface-highest', 'text-on-surface-variant');
+  selectedIncidentType = type;
+}
+
+function capturePhoto() {
+  showRPNotification('+10 RP (Photo)');
+  resilencePoints += 10;
+  updateRPDisplays();
+  addLog('Photo captured for Bayanihan report');
+}
+
+let aiVerifyRunning = false;
+function verifyWithAI() {
+  if (aiVerifyRunning) return;
+  aiVerifyRunning = true;
+  
+  const section = document.getElementById('ai-progress-section');
+  section.classList.remove('hidden');
+  const bar = document.getElementById('verify-bar');
+  const pctLabel = document.getElementById('ai-pct-label');
+  const depthEl = document.getElementById('ai-depth');
+  const confEl = document.getElementById('ai-conf');
+  const catEl = document.getElementById('ai-cat');
+  
+  let pct = 0;
+  const interval = setInterval(() => {
+    pct += Math.random() * 15;
+    if (pct >= 74) pct = 74;
+    bar.style.width = pct + '%';
+    pctLabel.textContent = Math.round(pct) + '%';
+    if (pct > 30) depthEl.textContent = '0.42m';
+    if (pct > 55) confEl.textContent = 'High (89%)';
+    if (pct > 65) catEl.textContent = 'Pluvial Flood';
+    if (pct >= 74) {
+      clearInterval(interval);
+      setTimeout(() => {
+        pct = 100;
+        bar.style.width = '100%';
+        pctLabel.textContent = '100%';
+        showRPNotification('+25 RP (AI Verify)');
+        resilencePoints += 25;
+        updateRPDisplays();
+        aiVerifyRunning = false;
+      }, 500);
+    }
+  }, 200);
+}
+
+function submitReport() {
+  const desc = document.getElementById('incident-desc').value;
+  if (!desc && !selectedIncidentType) {
+    alert('Please add a description or select an incident type.');
+    return;
+  }
+  const toast = document.getElementById('report-toast');
+  toast.classList.remove('hidden');
+  toast.classList.add('flex', 'fade-in');
+  resilencePoints += 50;
+  updateRPDisplays();
+  addLog(`Incident reported: ${selectedIncidentType || 'General'}`);
+  
+  // Add to recent bayanihan activity
+  const recent = document.getElementById('recent-bayanihan');
+  const now = new Date();
+  const newItem = document.createElement('div');
+  newItem.className = 'bg-surface-low p-3 rounded-lg flex items-start gap-3 fade-in';
+  newItem.innerHTML = `
+    <div class="w-8 h-8 bg-primary-container rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+      <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings:'FILL' 1;">add_alert</span>
+    </div>
+    <div class="flex-1">
+      <p class="text-sm font-bold text-on-surface">${selectedIncidentType || 'Incident'} Reported</p>
+      <p class="text-xs text-on-surface-variant">${desc || 'Community report submitted.'}</p>
+    </div>
+    <span class="text-[10px] text-on-surface-variant whitespace-nowrap">JUST NOW</span>`;
+  recent.prepend(newItem);
+  
+  document.getElementById('incident-desc').value = '';
+  selectedIncidentType = null;
+  document.querySelectorAll('.incident-type-btn').forEach(b => {
+    b.classList.remove('bg-primary', 'text-on-primary');
+    b.classList.add('bg-surface-highest', 'text-on-surface-variant');
+  });
+  setTimeout(() => toast.classList.add('hidden'), 4000);
+}
+
+// ===========================
+// UTILS
+// ===========================
+function toggleOffline(el) {
+  offlineMode = !offlineMode;
+  const knob = document.getElementById('offline-knob');
+  const toggle = document.getElementById('offline-toggle');
+  const label = document.getElementById('offline-label');
+  if (offlineMode) {
+    toggle.classList.add('bg-primary');
+    toggle.classList.remove('bg-surface-highest');
+    knob.style.marginLeft = 'auto';
+    knob.classList.add('bg-on-primary');
+    knob.classList.remove('bg-on-surface-variant');
+    label.classList.add('text-primary');
+  } else {
+    toggle.classList.remove('bg-primary');
+    toggle.classList.add('bg-surface-highest');
+    knob.style.marginLeft = '';
+    knob.classList.remove('bg-on-primary');
+    knob.classList.add('bg-on-surface-variant');
+    label.classList.remove('text-primary');
+  }
+}
+
+function triggerSOS() {
+  document.getElementById('sos-modal').classList.remove('hidden');
+}
+
+function closeSOS() {
+  document.getElementById('sos-modal').classList.add('hidden');
+}
+
+function toggleBattery() {
+  document.getElementById('battery-modal').classList.remove('hidden');
+}
+
+function closeBattery() {
+  document.getElementById('battery-modal').classList.add('hidden');
+}
+
+function addLog(text) {
+  const logs = document.getElementById('tactical-logs');
+  if (!logs) return;
+  const now = new Date();
+  const time = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
+  const div = document.createElement('div');
+  div.className = 'bg-surface-lowest p-3 rounded flex items-center gap-3 fade-in';
+  div.innerHTML = `
+    <span class="text-[10px] text-on-surface-variant font-mono">${time}</span>
+    <p class="text-xs text-on-surface flex-1">${text}</p>
+    <span class="material-symbols-outlined text-sm text-on-surface-variant">chevron_right</span>`;
+  logs.prepend(div);
+}
+
+// ===========================
+// INIT
+// ===========================
+document.addEventListener('DOMContentLoaded', () => {
+  renderChecklist();
+  renderBadges();
+  switchTab('ask');
+
+  setInterval(() => {
+    const xpEl = document.getElementById('xp-display');
+    if (xpEl) {
+      const current = parseInt(xpEl.textContent.replace(/[^0-9]/g,''));
+      xpEl.textContent = `+${(current + 10).toLocaleString()} XP`;
+    }
+  }, 8000);
+});
+</script>
+</body>
+</html>
