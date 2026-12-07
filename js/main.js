@@ -85,6 +85,28 @@ function renderEducation(el) {
   wireMedia(el);
 }
 
+function renderCertifications(el) {
+  el.innerHTML = CERTIFICATIONS.map((c) => {
+    const related = c.related && PROJECTS.find((p) => p.slug === c.related);
+    return `<article class="cert glass">
+      <div class="cert-head">
+        ${logoSlot(c.logo, c.issuer)}
+        <div class="text">
+          <h3>${esc(c.title)}</h3>
+          <span class="sub">${esc(c.issuer)} · Issued ${esc(c.date)}</span>
+        </div>
+      </div>
+      ${c.id ? `<span class="cred-id">Credential ID ${esc(c.id)}</span>` : ''}
+      <div class="chips">${c.skills.map((s) => `<span class="chip">${esc(s)}</span>`).join('')}</div>
+      <div class="cert-links">
+        <a class="btn ghost glass" href="${esc(c.url)}" target="_blank" rel="noopener">Show credential ↗</a>
+        ${related ? `<a class="related" href="${esc(projectHref(related))}">Project: ${esc(related.title)} →</a>` : ''}
+      </div>
+    </article>`;
+  }).join('');
+  wireMedia(el);
+}
+
 /* ---------- Timeline ---------- */
 
 function renderTimeline(el) {
@@ -152,6 +174,7 @@ function renderHome() {
 
   renderTimeline(document.getElementById('timeline-track'));
   renderEducation(document.getElementById('education-list'));
+  renderCertifications(document.getElementById('cert-list'));
   document.getElementById('year').textContent = new Date().getFullYear();
 }
 

@@ -274,3 +274,25 @@ const TIMELINE = [
   { type: 'exp', logo: 'uxlb', date: 'Nov 2026 – Present', title: 'Member', sub: 'User Experience Los Baños' },
   { type: 'next', date: 'Next', title: 'Open to internships', sub: 'Mobile · Web · UX' },
 ];
+
+/* Certifications, newest first */
+const CERTIFICATIONS = [
+  {
+    logo: 'ai-singapore',
+    title: 'AI Ready ASEAN Youth Challenge · Certificate of Appreciation',
+    issuer: 'AI Singapore',
+    date: 'May 2026',
+    id: '4aaa504f-3843-442f-b196-7fcac9f0e2b8',
+    skills: ['Mobile Application Development', 'Artificial Intelligence'],
+    url: 'https://www.virtualbadge.io/certificate-validator?credential=4aaa504f-3843-442f-b196-7fcac9f0e2b8',
+    related: 'sagap-ai',
+  },
+  {
+    logo: 'texas-am-qatar',
+    title: 'IDEA (Innovate, Design and Engineer an App) 2020 · Certificate of Achievement',
+    issuer: 'Texas A&M University at Qatar',
+    date: 'May 2020',
+    skills: ['Mobile Application Development', 'JavaScript'],
+    url: 'https://www.linkedin.com/in/fatima-eryn-egusquiza/overlay/Certifications/124558807/treasury/?profileId=ACoAAFaMZjoBZwGXYDLgsVUH1fzzHXpnn-Ah8yo',
+  },
+];
