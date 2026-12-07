@@ -33,3 +33,19 @@ Want a `.jpg` instead? Add `cover: 'assets/projects/<slug>/cover.jpg'` to that p
 ## Demos
 
 `demos/sagap-ai/` holds the Sagap.AI desktop and mobile prototypes linked from its page.
+
+## Adding logos
+
+Put square images (PNG) in `assets/logos/`. Until a file exists, the abbreviation is shown.
+
+| Where | File |
+| --- | --- |
+| UPLB (Education) | `uplb.png` |
+| UPHSL (Education, Treasurer) | `uphsl.png` |
+| UPHSL University Library | `uphsl-library.png` |
+| Youth Entrepreneur Society, Biñan | `yes-binan.png` |
+| Perfume Collection | `perfume-collection.png` |
+| Freelance Video Editor | `video-editor.png` |
+| User Experience Los Baños | `uxlb.png` |
+| AI Singapore (certification) | `ai-singapore.png` |
+| Texas A&M University at Qatar (certification) | `texas-am-qatar.png` |
