@@ -253,15 +253,24 @@ const PROJECTS = [
   },
 ];
 
-/* Timeline, oldest first. type: 'edu' | 'exp' | 'next' */
+/*
+ * Logos: put an image at assets/logos/<logo>.png (square works best).
+ * Until it exists, the org's initials are shown instead.
+ */
+
+/* Education, newest first */
+const EDUCATION = [
+  { logo: 'uplb', school: 'University of the Philippines Los Baños', degree: 'BS Computer Science', date: 'Aug 2024 – May 2028 (expected)' },
+  { logo: 'uphsl', school: 'University of Perpetual Help System Laguna', degree: 'Senior High School', date: 'Graduated 2024', place: 'Biñan, Laguna' },
+];
+
+/* Experience timeline, oldest first. type: 'exp' | 'next' */
 const TIMELINE = [
-  { type: 'edu', date: 'Graduated 2024', title: 'Senior High School', sub: 'University of Perpetual Help System Laguna, Biñan' },
-  { type: 'exp', date: 'Aug 2023 – May 2024', title: 'Treasurer', sub: 'University of Perpetual Help System Laguna' },
-  { type: 'exp', date: 'Sep 2023 – May 2024', title: 'Secretariat Board Member', sub: 'Youth Entrepreneur Society, Biñan', note: 'Helped run a fundraiser that raised ₱10,000+' },
-  { type: 'exp', date: 'Feb – Mar 2024', title: 'On-the-Job Trainee', sub: 'UPHSL University Library', note: 'Digitized theses for the library archive' },
-  { type: 'edu', date: 'Aug 2024 – May 2028', title: 'BS Computer Science', sub: 'University of the Philippines Los Baños' },
-  { type: 'exp', date: 'May – Jul 2026', title: 'E-commerce Reseller & Operations Manager', sub: 'Perfume Collection' },
-  { type: 'exp', date: 'Jul 2026 – Present', title: 'Freelance Video Editor', sub: 'Fitness coaching & lifestyle brands · Remote', note: 'Edits 5 short-form reels a week' },
-  { type: 'exp', date: 'Nov 2026 – Present', title: 'Member', sub: 'User Experience Los Baños' },
+  { type: 'exp', logo: 'uphsl', date: 'Aug 2023 – May 2024', title: 'Treasurer', sub: 'University of Perpetual Help System Laguna' },
+  { type: 'exp', logo: 'yes-binan', date: 'Sep 2023 – May 2024', title: 'Secretariat Board Member', sub: 'Youth Entrepreneur Society, Biñan', note: 'Helped run a fundraiser that raised ₱10,000+' },
+  { type: 'exp', logo: 'uphsl-library', date: 'Feb – Mar 2024', title: 'On-the-Job Trainee', sub: 'UPHSL University Library', note: 'Digitized theses for the library archive' },
+  { type: 'exp', logo: 'perfume-collection', date: 'May – Jul 2026', title: 'E-commerce Reseller & Operations Manager', sub: 'Perfume Collection' },
+  { type: 'exp', logo: 'video-editor', date: 'Jul 2026 – Present', title: 'Freelance Video Editor', sub: 'Fitness coaching & lifestyle brands · Remote', note: 'Edits 5 short-form reels a week' },
+  { type: 'exp', logo: 'uxlb', date: 'Nov 2026 – Present', title: 'Member', sub: 'User Experience Los Baños' },
   { type: 'next', date: 'Next', title: 'Open to internships', sub: 'Mobile · Web · UX' },
 ];

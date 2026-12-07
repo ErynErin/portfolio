@@ -65,6 +65,26 @@ function projectCard(p, i) {
   </a>`;
 }
 
+/* Square logo slot: assets/logos/<key>.png, or the org's initials until it exists. */
+function logoSlot(key, name, size) {
+  return `<div class="media logo ${size || ''}">
+    <div class="placeholder">${esc(initials(name))}</div>
+    <img src="assets/logos/${esc(key)}.png" alt="" loading="lazy" data-slot>
+  </div>`;
+}
+
+function renderEducation(el) {
+  el.innerHTML = EDUCATION.map((e) => `<article class="school glass">
+      ${logoSlot(e.logo, e.school, 'lg')}
+      <div class="text">
+        <span class="date">${esc(e.date)}</span>
+        <h3>${esc(e.school)}</h3>
+        <span class="sub">${esc(e.degree)}${e.place ? ` · ${esc(e.place)}` : ''}</span>
+      </div>
+    </article>`).join('');
+  wireMedia(el);
+}
+
 /* ---------- Timeline ---------- */
 
 function renderTimeline(el) {
@@ -78,12 +98,16 @@ function renderTimeline(el) {
     <ol>${TIMELINE.map((t) => `<li>
       <span class="node ${t.type}" aria-hidden="true"></span>
       <div class="entry glass">
-        <span class="date">${esc(t.date)}</span>
-        <h3>${esc(t.title)}</h3>
-        <span class="sub">${esc(t.sub)}</span>
-        ${t.note ? `<span class="note">${esc(t.note)}</span>` : ''}
+        ${t.logo ? logoSlot(t.logo, t.sub) : ''}
+        <div class="text">
+          <span class="date">${esc(t.date)}</span>
+          <h3>${esc(t.title)}</h3>
+          <span class="sub">${esc(t.sub)}</span>
+          ${t.note ? `<span class="note">${esc(t.note)}</span>` : ''}
+        </div>
       </div>
     </li>`).join('')}</ol>`;
+  wireMedia(el);
 
   const svg = el.querySelector('svg');
   const draw = () => {
@@ -127,6 +151,7 @@ function renderHome() {
   wireMedia(grid);
 
   renderTimeline(document.getElementById('timeline-track'));
+  renderEducation(document.getElementById('education-list'));
   document.getElementById('year').textContent = new Date().getFullYear();
 }
 
