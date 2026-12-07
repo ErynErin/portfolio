@@ -66,16 +66,16 @@ function projectCard(p, i) {
 }
 
 /* Square logo slot: assets/logos/<key>.png, or the org's initials until it exists. */
-function logoSlot(key, name, size) {
+function logoSlot(key, name, size, abbr) {
   return `<div class="media logo ${size || ''}">
-    <div class="placeholder">${esc(initials(name))}</div>
+    <div class="placeholder">${esc(abbr || initials(name))}</div>
     <img src="assets/logos/${esc(key)}.png" alt="" loading="lazy" data-slot>
   </div>`;
 }
 
 function renderEducation(el) {
   el.innerHTML = EDUCATION.map((e) => `<article class="school glass">
-      ${logoSlot(e.logo, e.school, 'lg')}
+      ${logoSlot(e.logo, e.school, "lg", e.abbr)}
       <div class="text">
         <span class="date">${esc(e.date)}</span>
         <h3>${esc(e.school)}</h3>
@@ -90,7 +90,7 @@ function renderCertifications(el) {
     const related = c.related && PROJECTS.find((p) => p.slug === c.related);
     return `<article class="cert glass">
       <div class="cert-head">
-        ${logoSlot(c.logo, c.issuer)}
+        ${logoSlot(c.logo, c.issuer, "", c.abbr)}
         <div class="text">
           <h3>${esc(c.title)}</h3>
           <span class="sub">${esc(c.issuer)} · Issued ${esc(c.date)}</span>
@@ -120,7 +120,7 @@ function renderTimeline(el) {
     <ol>${TIMELINE.map((t) => `<li>
       <span class="node ${t.type}" aria-hidden="true"></span>
       <div class="entry glass">
-        ${t.logo ? logoSlot(t.logo, t.sub) : ''}
+        ${t.logo ? logoSlot(t.logo, t.sub, "", t.abbr) : ''}
         <div class="text">
           <span class="date">${esc(t.date)}</span>
           <h3>${esc(t.title)}</h3>
