@@ -20,8 +20,9 @@ const PROFILE = {
 const SKILLS = [
   { group: 'Languages', items: ['Python', 'JavaScript', 'Dart', 'Java', 'C', 'GDScript'] },
   { group: 'Web', items: ['React', 'Node.js', 'Express.js', 'Flask', 'HTML', 'CSS'] },
-  { group: 'Mobile & data', items: ['Flutter', 'Firebase', 'Firestore', 'MongoDB', 'MySQL'] },
-  { group: 'Tools', items: ['Git', 'GitHub', 'Godot', 'VS Code', 'Canva'] },
+  { group: 'Mobile', items: ['Flutter', 'Firebase'] },
+  { group: 'Data', items: ['Firestore', 'MongoDB', 'MySQL'] },
+  { group: 'Tools', items: ['Git', 'GitHub', 'Linux', 'Godot', 'VS Code', 'Canva'] },
 ];
 
 const PROJECTS = [
