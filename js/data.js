@@ -251,6 +251,14 @@ const PROJECTS = [
     live: 'https://raecarmel.github.io/portfolio/',
     github: 'https://github.com/raecarmel/portfolio',
   },
+  {
+    slug: 'hopeful-paw-tales',
+    title: 'Hopeful Paw Tales',
+    when: 'Feb – Apr 2024',
+    summary: 'A campaign website for stray animal welfare in the Philippines, with articles, a short adoption documentary and a feedback page.',
+    tags: ['Google Sites', 'Web design', 'Advocacy'],
+    live: 'https://sites.google.com/uphsl.edu.ph/hopeful-paw-tales',
+  },
 ];
 
 /*

@@ -25,7 +25,8 @@ Each project has a folder: `assets/projects/<slug>/`.
 Drop the file in and it appears automatically. Until then, a placeholder is shown.
 
 Slugs: `ted`, `sagap-ai`, `panko`, `aniway`, `climate-clustering`, `dorm-manager`,
-`aralin`, `city-pollution`, `ai-literacy`, `ic-sched`, `mood-tracker`, `rae-portfolio`.
+`aralin`, `city-pollution`, `ai-literacy`, `ic-sched`, `mood-tracker`, `rae-portfolio`,
+`hopeful-paw-tales`.
 
 Want a `.jpg` instead? Add `cover: 'assets/projects/<slug>/cover.jpg'` to that project.
 
