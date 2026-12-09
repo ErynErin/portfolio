@@ -43,6 +43,7 @@ const PROJECTS = [
   },
   {
     slug: 'sagap-ai',
+    cover: 'assets/projects/sagap-ai/dashboard.png',
     title: 'Sagap.AI',
     when: '2026',
     summary: 'AI-powered disaster command: an LGU dashboard and a citizen app for alerts, evacuation routes and verified reports.',
@@ -84,9 +85,12 @@ const PROJECTS = [
         ['Open mobile prototype', 'demos/sagap-ai/mobile.html'],
       ],
       gallery: [
-        ['dashboard.png', 'LGU command dashboard'],
-        ['mobile-home.png', 'Citizen app home', 'tall'],
-        ['mobile-ligtas.png', 'Ligtas AI assistant', 'tall'],
+        ['dashboard.png', 'LGU command dashboard: live map, social triage and predictive logistics'],
+        ['dashboard-alert.png', 'Sending a mass emergency alert'],
+        ['mobile-home.png', 'Citizen app: Ligtas home', 'tall'],
+        ['mobile-routes.png', 'Safe route with live rerouting', 'tall'],
+        ['mobile-gobag.png', 'Go-bag checklist', 'tall'],
+        ['mobile-bayanihan.png', 'Bayanihan reporting with AI verification', 'tall'],
       ],
     },
   },
@@ -203,6 +207,7 @@ const PROJECTS = [
   },
   {
     slug: 'aralin',
+    cover: 'assets/projects/aralin/prototype-home.png',
     title: 'Aralin',
     summary: 'A peer-to-peer academic marketplace where upper-year students tutor and sell study notes to first and second years.',
     tags: ['Startup', 'Market research', 'SDG 4'],
@@ -231,13 +236,14 @@ const PROJECTS = [
         },
       ],
       facts: [
-        ['Validation', 'Survey of 103 students; about 70% said they would use it'],
+        ['Validation', 'Survey: 52% of tutees and 87% of tutors said yes or maybe to using it'],
         ['Goal', 'SDG 4: Quality Education'],
       ],
       gallery: [
-        ['pitch-1.png', 'Pitch deck'],
-        ['market.png', 'Market analysis'],
-        ['competitors.png', 'Competitor matrix'],
+        ['prototype-home.png', 'Prototype: home page'],
+        ['prototype-tutor.png', 'Prototype: tutor profile and video session'],
+        ['features.png', 'System features'],
+        ['survey.png', 'Survey results'],
       ],
     },
   },
@@ -357,10 +363,36 @@ const PROJECTS = [
   {
     slug: 'rae-portfolio',
     title: 'Rae Carmel Portfolio',
-    summary: 'A personal portfolio website built for Rae Carmel, with embedded video work and a works page.',
+    summary: 'A portfolio website for video editor and animator Rae Carmel, with skills, social channels, selected works and an all-works page.',
     tags: ['HTML', 'CSS', 'JavaScript'],
     live: 'https://raecarmel.github.io/portfolio/',
     github: 'https://github.com/raecarmel/portfolio',
+    cover: 'assets/projects/rae-portfolio/home.png',
+    detail: {
+      lead: 'A personal portfolio website for Rae Carmel, a video editor, animator and scriptwriter.',
+      role: 'Web developer',
+      sections: [
+        {
+          heading: 'What’s on the site',
+          points: [
+            'Intro with roles, skills and an "Open for work" status.',
+            'Social media section with each channel, its dates, video counts and roles.',
+            'Selected works with embedded videos, roles and awards.',
+            'A separate page listing all works.',
+            'Light and dark mode.',
+          ],
+        },
+      ],
+      facts: [
+        ['Stack', 'HTML, CSS, JavaScript'],
+        ['Hosting', 'GitHub Pages'],
+      ],
+      gallery: [
+        ['home.png', 'Home'],
+        ['channels.png', 'Social media channels'],
+        ['works.png', 'Selected works'],
+      ],
+    },
   },
   {
     slug: 'hopeful-paw-tales',
@@ -369,6 +401,30 @@ const PROJECTS = [
     summary: 'A campaign website for stray animal welfare in the Philippines, with articles, a short adoption documentary and a feedback page.',
     tags: ['Google Sites', 'Web design', 'Advocacy'],
     live: 'https://sites.google.com/uphsl.edu.ph/hopeful-paw-tales',
+    cover: 'assets/projects/hopeful-paw-tales/home.png',
+    detail: {
+      lead: 'A social campaign website for stray animal welfare in the Philippines: "Empowering Stray Paws One Tale at a Time."',
+      problem: 'The Philippines has an estimated 12 million stray dogs and many more stray cats, facing hunger, disease and abuse, often because of poor pet care and weak animal welfare policies.',
+      sections: [
+        {
+          heading: 'What’s on the site',
+          points: [
+            'Home page on the stray animal problem, with an embedded short documentary on animal adoption.',
+            'Posts with articles and updates.',
+            'Feedback page for visitors, plus references and an About Us page.',
+            'Calls to adopt, volunteer, donate and support spay and neuter programs.',
+          ],
+        },
+      ],
+      facts: [
+        ['Built with', 'Google Sites'],
+        ['Context', 'Senior high school project, UPHSL'],
+      ],
+      gallery: [
+        ['home.png', 'Home'],
+        ['strays.png', 'Animals lost and left behind the streets'],
+      ],
+    },
   },
 ];
 
