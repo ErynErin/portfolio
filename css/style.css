@@ -245,6 +245,10 @@ footer.site { text-align: center; font-size: 13px; color: var(--muted); margin-t
   .timeline li:nth-child(even) { width: 100%; align-self: stretch; justify-content: flex-start; text-align: left; padding: 0 0 0 40px; }
   .timeline li:nth-child(odd) .node,
   .timeline li:nth-child(even) .node { left: 4px; right: auto; }
+  /* centre the experience column */
+  #timeline .section-head { justify-content: center; text-align: center; }
+  .timeline { width: 100%; max-width: 480px; margin: 0 auto; }
+  .timeline .entry { flex: 1; max-width: none; }
 }
 @media (max-width: 520px) {
   .nav .brand { display: none; }
