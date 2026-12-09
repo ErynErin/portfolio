@@ -301,17 +301,13 @@ function renderMore(current) {
   const grid = document.getElementById('more-grid');
   if (!grid) return;
   const others = PROJECTS.filter((x) => x.slug !== current);
-  const draw = () => {
-    const pick = [...others];
-    for (let i = pick.length - 1; i > 0; i--) { // Fisher–Yates shuffle
-      const j = Math.floor(Math.random() * (i + 1));
-      [pick[i], pick[j]] = [pick[j], pick[i]];
-    }
-    grid.innerHTML = pick.slice(0, 3).map((x, i) => projectCard(x, i, false)).join('');
-    wireMedia(grid);
-  };
-  draw();
-  document.getElementById('shuffle')?.addEventListener('click', draw);
+  const pick = [...others];
+  for (let i = pick.length - 1; i > 0; i--) { // Fisher–Yates shuffle
+    const j = Math.floor(Math.random() * (i + 1));
+    [pick[i], pick[j]] = [pick[j], pick[i]];
+  }
+  grid.innerHTML = pick.slice(0, 3).map((x, i) => projectCard(x, i, false)).join('');
+  wireMedia(grid);
 }
 
 function renderFooter(el) {
@@ -322,10 +318,10 @@ function renderFooter(el) {
         <a class="footer-name" href="index.html">${esc(PROFILE.name)}</a>
         <span>${esc(PROFILE.role)}</span>
       </div>
-      <dl class="footer-info">
-        <div><dt>Location</dt><dd>${esc(PROFILE.location)}</dd></div>
-        <div><dt>Email</dt><dd><a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a></dd></div>
-      </dl>
+      <div class="footer-info">
+        <span>${esc(PROFILE.location)}</span>
+        <a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a>
+      </div>
       <div class="socials" data-socials></div>
     </div>
     <p class="footer-copy">© ${year} ${esc(PROFILE.name)}</p>`;
