@@ -13,7 +13,6 @@ const initials = (title) => title.replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/).fi
 
 const projectHref = (p) => (p.detail ? `project.html?p=${p.slug}` : p.live || p.github || `project.html?p=${p.slug}`);
 
-const linkKind = (p) => (p.detail ? 'Read more →' : p.live ? 'View live ↗' : p.github ? 'GitHub ↗' : 'Read more →');
 
 function socialLinks() {
   const items = [
@@ -28,8 +27,8 @@ function socialLinks() {
 }
 
 /* An image slot: shows the image once it loads, otherwise a placeholder. */
-function mediaSlot(src, placeholderHtml, extraClass, phIndex) {
-  return `<div class="media ${extraClass || ''}">
+function mediaSlot(src, placeholderHtml, extraClass, phIndex, bg) {
+  return `<div class="media ${extraClass || ''}"${bg ? ` style="background:${esc(bg)}"` : ''}>
     <div class="placeholder ph-${phIndex}">${placeholderHtml}</div>
     <img src="${esc(src)}" alt="" loading="lazy" data-slot>
   </div>`;
@@ -49,24 +48,40 @@ function wireMedia(root) {
   });
 }
 
-function projectCard(p, i) {
+const extAttrs = (href) => (href.startsWith('http') ? ' target="_blank" rel="noopener"' : '');
+
+/* The small buttons on a card: project page, live site and GitHub, whichever exist. */
+function cardLinks(p) {
+  return [
+    p.detail && [`project.html?p=${p.slug}`, 'Details →', 'details'],
+    p.live && [p.live, 'Live site ↗', 'live'],
+    p.github && [p.github, `${ICONS.github} GitHub`, 'gh'],
+  ].filter(Boolean).map(([href, label, kind]) =>
+    `<a class="card-link ${kind}" href="${esc(href)}"${extAttrs(href)}>${label}</a>`).join('');
+}
+
+/*
+ * The whole card opens the main target (project page, else live site, else GitHub);
+ * the buttons at the bottom open each option directly.
+ */
+function projectCard(p, i, wide) {
   const href = projectHref(p);
-  const ext = href.startsWith('http') ? ' target="_blank" rel="noopener"' : '';
   const cover = p.cover || `assets/projects/${p.slug}/cover.png`;
   const awards = p.awards
     ? `<div class="awards">${p.awards.map((a) => `<span class="award">${ICONS.trophy}${esc(a)}</span>`).join('')}</div>`
     : '';
   const badge = p.badge ? `<span class="badge">${esc(p.badge)}</span>` : '';
-  return `<a class="project glass" href="${esc(href)}"${ext}>
-    ${mediaSlot(cover, esc(initials(p.title)), p.coverFit === 'contain' ? 'contain' : '', i % 3)}
+  return `<article class="project glass${wide ? ' wide' : ''}">
+    ${mediaSlot(cover, esc(initials(p.title)), p.coverFit === 'contain' ? 'contain' : '', i % 3, p.coverBg)}
     <div class="body">
-      <div class="top"><h3>${esc(p.title)}</h3>${p.when ? `<span class="when">${esc(p.when)}</span>` : ''}</div>
+      <div class="top"><h3><a class="stretched" href="${esc(href)}"${extAttrs(href)}>${esc(p.title)}</a></h3>${p.when ? `<span class="when">${esc(p.when)}</span>` : ''}</div>
       ${badge}
-      <p>${esc(p.summary)}</p>
+      <p>${esc(wide && p.why ? p.why : p.summary)}</p>
       ${awards}
-      <div class="foot"><span class="tags">${p.tags.map(esc).join(' · ')}</span><span class="go">${linkKind(p)}</span></div>
+      <span class="tags">${p.tags.map(esc).join(' · ')}</span>
+      <div class="links">${cardLinks(p)}</div>
     </div>
-  </a>`;
+  </article>`;
 }
 
 /* Square logo slot: assets/logos/<key>.png, or the org's initials until it exists. */
@@ -173,7 +188,11 @@ function renderHome() {
     </div>`).join('');
 
   const grid = document.getElementById('project-grid');
-  grid.innerHTML = PROJECTS.map(projectCard).join('');
+  const highlights = PROJECTS.filter((p) => p.highlight);
+  const hl = document.getElementById('highlight-grid');
+  if (hl) hl.innerHTML = highlights.map((p, i) => projectCard(p, i, true)).join('');
+  if (hl) wireMedia(hl);
+  grid.innerHTML = PROJECTS.filter((p) => !(hl && p.highlight)).map((p, i) => projectCard(p, i, false)).join('');
   wireMedia(grid);
 
   renderTimeline(document.getElementById('timeline-track'));
@@ -228,7 +247,7 @@ function renderDetail() {
       ${actions ? `<div class="actions">${actions}</div>` : ''}
     </section>
 
-    ${mediaSlot(p.cover || dir + 'cover.png', esc(p.title), 'detail-cover glass' + (p.coverFit === 'contain' ? ' contain' : ''), 0)}
+    ${mediaSlot(p.cover || dir + 'cover.png', esc(p.title), 'detail-cover glass' + (p.coverFit === 'contain' ? ' contain' : ''), 0, p.coverBg)}
 
     <section class="detail-grid">
       <div class="card glass">
