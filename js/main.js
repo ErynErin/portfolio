@@ -11,9 +11,9 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 
 const initials = (title) => title.replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 
-const projectHref = (p) => p.live || p.github || `project.html?p=${p.slug}`;
+const projectHref = (p) => (p.detail ? `project.html?p=${p.slug}` : p.live || p.github || `project.html?p=${p.slug}`);
 
-const linkKind = (p) => (p.live ? 'View live ↗' : p.github ? 'GitHub ↗' : 'Read more →');
+const linkKind = (p) => (p.detail ? 'Read more →' : p.live ? 'View live ↗' : p.github ? 'GitHub ↗' : 'Read more →');
 
 function socialLinks() {
   const items = [
@@ -38,7 +38,11 @@ function mediaSlot(src, placeholderHtml, extraClass, phIndex) {
 function wireMedia(root) {
   root.querySelectorAll('img[data-slot]').forEach((img) => {
     const ok = () => img.parentElement.classList.add('has-img');
-    const fail = () => img.remove();
+    const fail = () => {
+      const link = img.closest('a[data-zoom]');
+      if (link) link.removeAttribute('href'); // nothing to open yet
+      img.remove();
+    };
     if (img.complete) { img.naturalWidth ? ok() : fail(); }
     img.addEventListener('load', ok);
     img.addEventListener('error', fail);
@@ -207,7 +211,9 @@ function renderDetail() {
     <ul>${s.points.map((pt) => `<li>${esc(pt)}</li>`).join('')}</ul>`).join('');
 
   const gallery = (d.gallery || []).map(([file, caption, shape]) => `<figure>
-      ${mediaSlot(dir + file, esc(caption), shape === 'tall' ? 'tall' : '', 0)}
+      <a data-zoom href="${esc(dir + file)}" target="_blank" rel="noopener" aria-label="Open ${esc(caption)} full size">
+        ${mediaSlot(dir + file, esc(caption), shape === 'tall' ? 'tall' : '', 0)}
+      </a>
       <figcaption>${esc(caption)}</figcaption>
     </figure>`).join('');
 
