@@ -11,6 +11,7 @@ Everything you see is in `js/data.js`:
 - `SKILLS`: skill chips
 - `PROJECTS`: project cards. Each card has buttons for its page (`detail`), live site (`live`) and code (`github`). Clicking the card itself opens the page if it has one, otherwise the live site, otherwise GitHub.
   - `highlight: true` puts a project in the Highlights row, using `why` as its description.
+  - `category: ['Web app']` sets the chips on the card and the filter buttons above the projects. A project can have more than one. Filter buttons appear only for categories in use.
   - `coverFit: 'contain'` shows the whole cover image instead of cropping it; `coverBg` sets the colour around it.
 - `EDUCATION`: school cards. `TIMELINE`: experience, oldest first. `CERTIFICATIONS`: certificate cards.
 
