@@ -204,7 +204,7 @@ function renderHome() {
   wirePortrait();
   renderTimeline(document.getElementById('timeline-track'));
   renderEducation(document.getElementById('education-list'));
-  document.getElementById('year').textContent = new Date().getFullYear();
+  renderFooter(document.getElementById('site-footer'), false); // contact card already has the socials
 }
 
 function renderDetail() {
@@ -287,19 +287,17 @@ function renderMore(current) {
   wireMedia(grid);
 }
 
-function renderFooter(el) {
+function renderFooter(el, withSocials = true) {
   if (!el) return;
   const year = new Date().getFullYear();
   el.innerHTML = `<div class="footer-inner glass">
       <div class="footer-id">
         <a class="footer-name" href="index.html">${esc(PROFILE.name)}</a>
         <span>${esc(PROFILE.role)}</span>
-      </div>
-      <div class="footer-info">
         <span>${esc(PROFILE.location)}</span>
-        <a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a>
+        <a class="footer-email" href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a>
       </div>
-      <div class="socials" data-socials></div>
+      ${withSocials ? '<div class="socials" data-socials></div>' : ''}
     </div>
     <p class="footer-copy">© ${year} ${esc(PROFILE.name)}</p>`;
 }
