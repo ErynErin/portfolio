@@ -290,7 +290,45 @@ function renderDetail() {
     ${gallery ? `<section><div class="section-head"><h2>Gallery</h2></div><div class="gallery">${gallery}</div></section>` : ''}
   `;
   wireMedia(main);
+  renderMore(p.slug);
+  renderFooter(document.getElementById('site-footer'));
   document.querySelectorAll('[data-socials]').forEach((el) => { el.innerHTML = socialLinks(); });
+}
+
+/* ---------- Project page: other projects + footer ---------- */
+
+function renderMore(current) {
+  const grid = document.getElementById('more-grid');
+  if (!grid) return;
+  const others = PROJECTS.filter((x) => x.slug !== current);
+  const draw = () => {
+    const pick = [...others];
+    for (let i = pick.length - 1; i > 0; i--) { // Fisher–Yates shuffle
+      const j = Math.floor(Math.random() * (i + 1));
+      [pick[i], pick[j]] = [pick[j], pick[i]];
+    }
+    grid.innerHTML = pick.slice(0, 3).map((x, i) => projectCard(x, i, false)).join('');
+    wireMedia(grid);
+  };
+  draw();
+  document.getElementById('shuffle')?.addEventListener('click', draw);
+}
+
+function renderFooter(el) {
+  if (!el) return;
+  const year = new Date().getFullYear();
+  el.innerHTML = `<div class="footer-inner glass">
+      <div class="footer-id">
+        <a class="footer-name" href="index.html">${esc(PROFILE.name)}</a>
+        <span>${esc(PROFILE.role)}</span>
+      </div>
+      <dl class="footer-info">
+        <div><dt>Location</dt><dd>${esc(PROFILE.location)}</dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a></dd></div>
+      </dl>
+      <div class="socials" data-socials></div>
+    </div>
+    <p class="footer-copy">© ${year} ${esc(PROFILE.name)}</p>`;
 }
 
 function wirePortrait() {

@@ -23,11 +23,22 @@
 
     <main id="detail" style="display: flex; flex-direction: column; gap: 40px"></main>
 
-    <section class="contact glass" aria-label="Contact">
-      <h2 style="font-size: 26px">Want to know more about this project?</h2>
-      <div class="socials" data-socials></div>
+    <section class="more" id="more-projects" aria-labelledby="more-title">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Keep exploring</span>
+          <h2 id="more-title">Check out other projects</h2>
+        </div>
+        <div class="more-actions">
+          <button type="button" class="btn ghost glass shuffle" id="shuffle">↻ Shuffle</button>
+          <a class="btn ghost glass" href="index.html#projects">All projects →</a>
+        </div>
+      </div>
+      <div class="projects" id="more-grid"></div>
     </section>
   </div>
+
+  <footer class="site-footer" id="site-footer"></footer>
 
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
