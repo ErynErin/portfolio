@@ -223,6 +223,7 @@ function renderHome() {
   wireMedia(grid);
   renderFilters(document.getElementById('project-filters'));
 
+  wirePortrait();
   renderTimeline(document.getElementById('timeline-track'));
   renderEducation(document.getElementById('education-list'));
   renderCertifications(document.getElementById('cert-list'));
@@ -290,6 +291,16 @@ function renderDetail() {
   `;
   wireMedia(main);
   document.querySelectorAll('[data-socials]').forEach((el) => { el.innerHTML = socialLinks(); });
+}
+
+function wirePortrait() {
+  const img = document.querySelector('img[data-portrait]');
+  if (!img) return;
+  const ok = () => img.closest('.portrait').classList.add('has-img');
+  const fail = () => img.remove();
+  if (img.complete) { img.naturalWidth ? ok() : fail(); }
+  img.addEventListener('load', ok);
+  img.addEventListener('error', fail);
 }
 
 if (document.body.dataset.page === 'detail') renderDetail();
