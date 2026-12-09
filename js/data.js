@@ -148,6 +148,46 @@ const PROJECTS = [
     summary: 'A mobile app for dorm managers and tenants: rooms, monthly rent, payments and maintenance reports.',
     tags: ['Flutter', 'Dart', 'Firebase'],
     github: 'https://github.com/ErynErin/dorm-app',
+    cover: 'assets/projects/dorm-manager/01-login.png',
+    coverFit: 'contain',
+    detail: {
+      lead: 'A Flutter + Firebase app for running a dormitory. Managers handle rooms, tenants, rent and maintenance; tenants see their room, monthly bill and announcements.',
+      role: 'Developer (solo)',
+      problem: 'Small dorms often track rooms, rent and repair requests in notebooks or group chats, so payments get missed and problems go unreported.',
+      sections: [
+        {
+          heading: 'For managers',
+          points: [
+            'Create rooms with a capacity and see who lives in each one.',
+            'Create, edit, deactivate or delete tenant accounts; search the tenant directory.',
+            'Record payments. Rent is tracked per month with a due date on the 15th and an overdue flag.',
+            'See problem reports, schedule room cleaning and post announcements.',
+          ],
+        },
+        {
+          heading: 'For tenants',
+          points: [
+            'Dashboard with your room, dormmates and this month’s bill.',
+            'Report a room problem and view your payment history.',
+          ],
+        },
+        {
+          heading: 'Engineering',
+          points: [
+            'Firestore transactions keep room totals correct when payments are recorded or tenants are deleted.',
+            'Live updates with Firestore streams and push notifications with Firebase Cloud Messaging.',
+            'Unit tests for the monthly rent logic.',
+          ],
+        },
+      ],
+      facts: [
+        ['Stack', 'Flutter, Dart, Firebase Auth, Cloud Firestore, Cloud Messaging'],
+        ['Platform', 'Android, iOS and web'],
+      ],
+      gallery: [
+        ['01-login.png', 'Login for managers and tenants', 'tall'],
+      ],
+    },
   },
   {
     slug: 'aralin',
@@ -196,6 +236,33 @@ const PROJECTS = [
     summary: 'A linear programming solver that picks the cheapest mix of 30 mitigation projects to meet targets for 10 pollutants, showing every simplex step.',
     tags: ['Python', 'Flask', 'JavaScript'],
     github: 'https://github.com/ErynErin/City-Pollution-Reduction-Plan',
+    cover: 'assets/projects/city-pollution/01-select.png',
+    detail: {
+      lead: 'A Flask web app that finds the cheapest combination of pollution mitigation projects for a city using the Simplex method, and shows every step of the solution.',
+      role: 'Developer (individual project, CMSC 150)',
+      problem: 'The fictional City of Greenvale must cut 10 pollutants (CO₂, NOₓ, SO₂, PM2.5, CH₄, VOC, CO, NH₃, black carbon and N₂O) to meet annual targets, at the lowest possible cost.',
+      sections: [
+        {
+          heading: 'How it works',
+          points: [
+            'Pick any of 30 mitigation projects, from solar parks to reforestation, each with its own cost and pollutant reductions.',
+            'The Python backend builds the tableau and runs the Simplex method, written from scratch with no LP library.',
+            'Each iteration’s tableau and basic solution is shown, and can be hidden or shown.',
+            'Results show the minimized total cost, the number of iterations, and a cost breakdown per project (at most 20 units each).',
+            'If the selected projects can’t meet every target, the app reports the problem as infeasible.',
+          ],
+        },
+      ],
+      facts: [
+        ['Stack', 'Python, Flask, HTML/CSS, JavaScript'],
+        ['Example result', '13 projects, $233,966.99 total cost, 20 iterations'],
+      ],
+      gallery: [
+        ['01-select.png', 'Choosing mitigation projects'],
+        ['02-iterations.png', 'Simplex iterations'],
+        ['03-results.png', 'Optimal cost and breakdown'],
+      ],
+    },
   },
   {
     slug: 'ai-literacy',
@@ -235,6 +302,38 @@ const PROJECTS = [
     summary: 'A desktop course planner for UPLB ICS students: browse course offerings, pick sections and build a weekly schedule.',
     tags: ['Java', 'JavaFX'],
     github: 'https://github.com/ErynErin/IC-Sched',
+    when: 'AY 2025–2026',
+    cover: 'assets/projects/ic-sched/04-planner.png',
+    detail: {
+      lead: 'A JavaFX desktop app that helps UPLB Institute of Computer Science students plan a conflict-free semester.',
+      role: 'Programmer',
+      team: 'Fatima Eryn Egusquiza, John Bryan Escobia, Bealyn Olan',
+      problem: 'During registration, students juggle course offerings, lecture and lab sections and unit limits by hand, and easily end up with time conflicts.',
+      sections: [
+        {
+          heading: 'Features',
+          points: [
+            'Sign up and log in with a student profile; data is saved locally and auto-saved.',
+            'Browse the ICS course catalog with search and a program filter.',
+            'Pick a lecture section, then its lab section, and add both to your planner.',
+            'Weekly Monday–Saturday timetable built from your chosen sections.',
+            'Blocks time conflicts and duplicate courses, and caps the load at 24 units.',
+            'Supports BS CS, MIT, MS CS and PhD CS course data.',
+          ],
+        },
+      ],
+      facts: [
+        ['Stack', 'Java, JavaFX, CSV data, Java serialization'],
+        ['Design', 'Course → LecCourse / LabCourse; Student has a Planner'],
+      ],
+      gallery: [
+        ['01-login.png', 'Login'],
+        ['02-dashboard.png', 'Dashboard with active courses'],
+        ['03-courses.png', 'Course catalog'],
+        ['04-planner.png', 'Weekly planner'],
+        ['05-browse.png', 'Browse and add courses'],
+      ],
+    },
   },
   {
     slug: 'mood-tracker',
