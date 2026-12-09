@@ -71,9 +71,11 @@ function projectCard(p, i, wide) {
     ? `<div class="awards">${p.awards.map((a) => `<span class="award">${ICONS.trophy}${esc(a)}</span>`).join('')}</div>`
     : '';
   const badge = p.badge ? `<span class="badge">${esc(p.badge)}</span>` : '';
-  return `<article class="project glass${wide ? ' wide' : ''}">
+  const cats = (p.category || []).map((c) => `<span class="cat">${esc(c)}</span>`).join('');
+  return `<article class="project glass${wide ? ' wide' : ''}" data-cats="${esc((p.category || []).join('|'))}">
     ${mediaSlot(cover, esc(initials(p.title)), p.coverFit === 'contain' ? 'contain' : '', i % 3, p.coverBg)}
     <div class="body">
+      ${cats ? `<div class="cats">${cats}</div>` : ''}
       <div class="top"><h3><a class="stretched" href="${esc(href)}"${extAttrs(href)}>${esc(p.title)}</a></h3>${p.when ? `<span class="when">${esc(p.when)}</span>` : ''}</div>
       ${badge}
       <p>${esc(wide && p.why ? p.why : p.summary)}</p>
@@ -124,6 +126,34 @@ function renderCertifications(el) {
     </article>`;
   }).join('');
   wireMedia(el);
+}
+
+/* ---------- Category filters ---------- */
+
+function renderFilters(el) {
+  if (!el) return;
+  const order = ['Web app', 'Mobile app', 'Desktop app', 'Website', 'Game', 'Data science', 'Pitch'];
+  const used = new Set(PROJECTS.flatMap((p) => p.category || []));
+  const cats = ['All', ...order.filter((c) => used.has(c)), ...[...used].filter((c) => !order.includes(c))];
+  el.innerHTML = cats.map((c, i) =>
+    `<button type="button" class="filter glass${i === 0 ? ' active' : ''}" aria-pressed="${i === 0}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+  el.addEventListener('click', (e) => {
+    const btn = e.target.closest('.filter');
+    if (!btn) return;
+    const cat = btn.dataset.cat;
+    el.querySelectorAll('.filter').forEach((b) => {
+      const on = b === btn;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on);
+    });
+    document.querySelectorAll('#projects .project').forEach((card) => {
+      card.hidden = cat !== 'All' && !card.dataset.cats.split('|').includes(cat);
+    });
+    // Hide a group (heading + grid) when none of its cards match.
+    document.querySelectorAll('#projects [data-group]').forEach((g) => {
+      g.hidden = !g.querySelector('.project:not([hidden])');
+    });
+  });
 }
 
 /* ---------- Timeline ---------- */
@@ -191,6 +221,7 @@ function renderHome() {
   if (hl) wireMedia(hl);
   grid.innerHTML = PROJECTS.filter((p) => !(hl && p.highlight)).map((p, i) => projectCard(p, i, false)).join('');
   wireMedia(grid);
+  renderFilters(document.getElementById('project-filters'));
 
   renderTimeline(document.getElementById('timeline-track'));
   renderEducation(document.getElementById('education-list'));
@@ -220,6 +251,7 @@ function renderDetail() {
     d.role && ['My role', d.role],
     d.team && ['Team', d.team],
     p.when && ['When', p.when],
+    p.category && ['Category', p.category.join(', ')],
     ...(d.facts || []),
   ].filter(Boolean);
 

@@ -28,6 +28,7 @@ const SKILLS = [
 const PROJECTS = [
   {
     slug: 'ted',
+    category: ['Game'],
     highlight: true,
     why: 'A team-built platformer that placed 3rd at UNIDO ITPO Bahrain\u2019s Global Call 2026. I built the player movement, enemy AI and level progression.',
     title: 'Ted: The Pond',
@@ -43,6 +44,7 @@ const PROJECTS = [
   },
   {
     slug: 'sagap-ai',
+    category: ['Web app', 'Mobile app'],
     cover: 'assets/projects/sagap-ai/dashboard.png',
     title: 'Sagap.AI',
     when: '2026',
@@ -96,6 +98,7 @@ const PROJECTS = [
   },
   {
     slug: 'panko',
+    category: ['Mobile app'],
     coverBg: '#8f1537',
     highlight: true,
     why: 'A food-sharing app with QR-verified exchanges, location-based discovery within a set radius, and real-time notifications, built with Flutter and Firebase.',
@@ -135,6 +138,7 @@ const PROJECTS = [
   },
   {
     slug: 'aniway',
+    category: ['Web app'],
     highlight: true,
     why: 'A full-stack farm-to-table store. I built the MongoDB schemas, REST API and authentication, plus the customer and merchant profiles.',
     title: 'AniWay',
@@ -145,6 +149,7 @@ const PROJECTS = [
   },
   {
     slug: 'climate-clustering',
+    category: ['Data science'],
     coverBg: '#ffffff',
     coverFit: 'contain',
     highlight: true,
@@ -158,6 +163,7 @@ const PROJECTS = [
   },
   {
     slug: 'dorm-manager',
+    category: ['Mobile app'],
     coverBg: '#fbf8ff',
     title: 'Dorm Manager',
     when: '2026',
@@ -207,6 +213,7 @@ const PROJECTS = [
   },
   {
     slug: 'aralin',
+    category: ['Pitch'],
     cover: 'assets/projects/aralin/prototype-home.png',
     title: 'Aralin',
     summary: 'A peer-to-peer academic marketplace where upper-year students tutor and sell study notes to first and second years.',
@@ -249,6 +256,7 @@ const PROJECTS = [
   },
   {
     slug: 'city-pollution',
+    category: ['Web app'],
     title: 'City Pollution Reduction Plan',
     when: 'Nov 2025',
     summary: 'A linear programming solver that picks the cheapest mix of 30 mitigation projects to meet targets for 10 pollutants, showing every simplex step.',
@@ -284,6 +292,7 @@ const PROJECTS = [
   },
   {
     slug: 'ai-literacy',
+    category: ['Pitch'],
     title: 'AI Literacy App',
     summary: 'A mother-tongue-first reading app for Grades 3–6 with diagnostics, worksheets, games and a teacher dashboard.',
     tags: ['EdTech', 'SDG 4'],
@@ -316,6 +325,7 @@ const PROJECTS = [
   },
   {
     slug: 'ic-sched',
+    category: ['Desktop app'],
     title: 'IC-Sched',
     summary: 'A desktop course planner for UPLB ICS students: browse course offerings, pick sections and build a weekly schedule.',
     tags: ['Java', 'JavaFX'],
@@ -355,6 +365,7 @@ const PROJECTS = [
   },
   {
     slug: 'mood-tracker',
+    category: ['Mobile app'],
     title: 'Mood Tracker',
     summary: 'Logs moods with emotions, exercise and weather, then shows a history you can open, review and delete.',
     tags: ['Flutter', 'Dart'],
@@ -362,6 +373,7 @@ const PROJECTS = [
   },
   {
     slug: 'rae-portfolio',
+    category: ['Website'],
     title: 'Rae Carmel Portfolio',
     summary: 'A portfolio website for video editor and animator Rae Carmel, with skills, social channels, selected works and an all-works page.',
     tags: ['HTML', 'CSS', 'JavaScript'],
@@ -396,6 +408,7 @@ const PROJECTS = [
   },
   {
     slug: 'hopeful-paw-tales',
+    category: ['Website'],
     title: 'Hopeful Paw Tales',
     when: 'Feb – Apr 2024',
     summary: 'A campaign website for stray animal welfare in the Philippines, with articles, a short adoption documentary and a feedback page.',
