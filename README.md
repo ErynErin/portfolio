@@ -13,7 +13,7 @@ Everything you see is in `js/data.js`:
   - `highlight: true` puts a project in the Highlights row, using `why` as its description.
   - `category: ['Web app']` sets the chips on the card and the filter buttons above the projects. A project can have more than one. Filter buttons appear only for categories in use.
   - `coverFit: 'contain'` shows the whole cover image instead of cropping it; `coverBg` sets the colour around it.
-- `EDUCATION`: school cards. `TIMELINE`: experience, oldest first. `CERTIFICATIONS`: certificate cards.
+- `EDUCATION`: school cards. `TIMELINE`: experience, oldest first.
 
 ## Adding images
 
@@ -49,5 +49,3 @@ Put square images (PNG) in `assets/logos/`. Until a file exists, the abbreviatio
 | Perfume Collection | `perfume-collection.png` |
 | Freelance Video Editor | `video-editor.png` |
 | User Experience Los Baños | `uxlb.png` |
-| AI Singapore (certification) | `ai-singapore.png` |
-| Texas A&M University at Qatar (certification) | `texas-am-qatar.png` |
