@@ -130,11 +130,8 @@ function renderCertifications(el) {
 
 function renderTimeline(el) {
   el.innerHTML = `<svg class="path" aria-hidden="true">
-      <defs><linearGradient id="tl-grad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#a78bfa"/><stop offset=".55" stop-color="#93c5fd"/><stop offset="1" stop-color="#fcd34d"/>
-      </linearGradient></defs>
-      <path class="solid" fill="none" stroke="url(#tl-grad)" stroke-width="2.5" stroke-linecap="round"/>
-      <path class="dashed" fill="none" stroke="#fcd34d" stroke-opacity=".7" stroke-width="2" stroke-dasharray="6 7" stroke-linecap="round"/>
+      <path class="solid" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round"/>
+      <path class="dashed" fill="none" stroke="#a78bfa" stroke-opacity=".7" stroke-width="2" stroke-dasharray="6 7" stroke-linecap="round"/>
     </svg>
     <ol>${TIMELINE.map((t) => `<li>
       <span class="node ${t.type}" aria-hidden="true"></span>
