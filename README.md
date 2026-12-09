@@ -9,9 +9,10 @@ Everything you see is in `js/data.js`:
 
 - `PROFILE`: name, email, GitHub, LinkedIn
 - `SKILLS`: skill chips
-- `PROJECTS`: project cards. A card opens `live` if set, otherwise `github`,
-  otherwise its own page (`project.html?p=<slug>`), built from `detail`.
-- `TIMELINE`: education (`edu`) and experience (`exp`), oldest first.
+- `PROJECTS`: project cards. Each card has buttons for its page (`detail`), live site (`live`) and code (`github`). Clicking the card itself opens the page if it has one, otherwise the live site, otherwise GitHub.
+  - `highlight: true` puts a project in the Highlights row, using `why` as its description.
+  - `coverFit: 'contain'` shows the whole cover image instead of cropping it; `coverBg` sets the colour around it.
+- `EDUCATION`: school cards. `TIMELINE`: experience, oldest first. `CERTIFICATIONS`: certificate cards.
 
 ## Adding images
 

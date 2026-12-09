@@ -28,6 +28,8 @@ const SKILLS = [
 const PROJECTS = [
   {
     slug: 'ted',
+    highlight: true,
+    why: 'A team-built platformer that placed 3rd at UNIDO ITPO Bahrain\u2019s Global Call 2026. I built the player movement, enemy AI and level progression.',
     title: 'Ted: The Pond',
     when: 'Jul 2025 – Jan 2026',
     summary: 'A 2D action-adventure platformer about a tadpole surviving a polluted pond, themed on SDG 14: Life Below Water.',
@@ -90,6 +92,9 @@ const PROJECTS = [
   },
   {
     slug: 'panko',
+    coverBg: '#8f1537',
+    highlight: true,
+    why: 'A food-sharing app with QR-verified exchanges, location-based discovery within a set radius, and real-time notifications, built with Flutter and Firebase.',
     title: 'Panko',
     when: 'Apr – May 2026',
     summary: 'A food-sharing app for Elbi: post, request and exchange food, with QR-verified handoffs and location-based discovery.',
@@ -126,6 +131,8 @@ const PROJECTS = [
   },
   {
     slug: 'aniway',
+    highlight: true,
+    why: 'A full-stack farm-to-table store. I built the MongoDB schemas, REST API and authentication, plus the customer and merchant profiles.',
     title: 'AniWay',
     when: 'Apr – May 2026',
     summary: 'A farm-to-table e-commerce app with a product catalog, cart, order tracking and an admin dashboard with sales reports.',
@@ -134,6 +141,10 @@ const PROJECTS = [
   },
   {
     slug: 'climate-clustering',
+    coverBg: '#ffffff',
+    coverFit: 'contain',
+    highlight: true,
+    why: 'Compared K-means, Hierarchical, GMM and DBSCAN on NASA POWER data to group the 18 Philippine regions by climate, scored with Silhouette and Davies-Bouldin.',
     title: 'Philippine Climate Zone Clustering',
     when: 'Oct – Nov 2026',
     summary: 'Groups the 18 Philippine regions by monthly climate using NASA POWER data, comparing K-means, Hierarchical, GMM and DBSCAN.',
@@ -143,6 +154,7 @@ const PROJECTS = [
   },
   {
     slug: 'dorm-manager',
+    coverBg: '#fbf8ff',
     title: 'Dorm Manager',
     when: '2026',
     summary: 'A mobile app for dorm managers and tenants: rooms, monthly rent, payments and maintenance reports.',
