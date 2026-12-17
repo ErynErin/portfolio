@@ -10,7 +10,7 @@
 const PROFILE = {
   name: 'Fatima Eryn Egusquiza',
   short: 'Fatima Eryn',
-  role: 'Computer Science student · App developer',
+  role: 'Computer Science student · Developer',
   location: 'Sta. Rosa City, Laguna, Philippines',
   email: 'fatimaerynn@gmail.com',
   github: 'https://github.com/ErynErin',
@@ -51,6 +51,9 @@ const PROJECTS = [
     summary: 'AI-powered disaster command: an LGU dashboard and a citizen app for alerts, evacuation routes and verified reports.',
     tags: ['Product design', 'Prototype', 'AI'],
     badge: 'Proposal + prototype',
+    awards: [
+      'AI Ready ASEAN Youth Challenge - Certificate of Appreciation',
+    ],
     detail: {
       lead: 'An AI-powered disaster command system proposed for the AI Ready ASEAN Youth Challenge 2026 (Google.org, Crisis Response track).',
       role: 'Co-founder and contact person, team Qataract Studios',
@@ -362,14 +365,6 @@ const PROJECTS = [
         ['05-browse.png', 'Browse and add courses'],
       ],
     },
-  },
-  {
-    slug: 'mood-tracker',
-    category: ['Mobile app'],
-    title: 'Mood Tracker',
-    summary: 'Logs moods with emotions, exercise and weather, then shows a history you can open, review and delete.',
-    tags: ['Flutter', 'Dart'],
-    github: 'https://github.com/ErynErin/mood-tracker',
   },
   {
     slug: 'rae-portfolio',
