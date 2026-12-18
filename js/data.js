@@ -10,7 +10,7 @@
 const PROFILE = {
   name: 'Fatima Eryn Egusquiza',
   short: 'Fatima Eryn',
-  role: 'Computer Science student · Developer',
+  role: 'Junior Computer Science student · Developer',
   location: 'Sta. Rosa City, Laguna, Philippines',
   email: 'fatimaerynn@gmail.com',
   github: 'https://github.com/ErynErin',
@@ -96,6 +96,45 @@ const PROJECTS = [
         ['mobile-routes.png', 'Safe route with live rerouting', 'tall'],
         ['mobile-gobag.png', 'Go-bag checklist', 'tall'],
         ['mobile-bayanihan.png', 'Bayanihan reporting with AI verification', 'tall'],
+      ],
+    },
+  },
+  {
+    slug: 'lto-system',
+    category: ['Web app'],
+    cover: 'assets/projects/lto-system/cover.png',
+    coverFit: 'contain',
+    coverBg: '#ffffff',
+    title: 'LTO Management System',
+    summary: 'A database-backed app for managing drivers, vehicles, registrations and traffic violations, with search, record validation and operational reports.',
+    tags: ['Python', 'SQL', 'Streamlit', 'MariaDB'],
+    badge: 'CMSC 127 project',
+    github: 'https://github.com/faegusquiza/lto-system',
+    detail: {
+      lead: 'A Streamlit-based Land Transportation Office management app that brings driver, vehicle, registration and traffic violation records into one database-driven workspace.',
+      problem: 'LTO records cover related entities such as drivers, vehicles, registrations and violations. This project organizes those records in a relational database and provides dedicated screens to manage and review them.',
+      sections: [
+        {
+          heading: 'Record management',
+          points: [
+            'Create, search, edit and remove driver records, including license renewals and expired or suspended license reports.',
+            'Manage vehicles and owners, and create vehicle registration records as vehicles are added.',
+            'Review registration history, renew registrations and update their status or expiration date.',
+            'Record traffic violations, update payment status and look up violations by driver, date, plate, officer or violation type.',
+          ],
+        },
+        {
+          heading: 'Reports and validation',
+          points: [
+            'View summaries for drivers, expired licenses, vehicle owners, expired registrations and violations.',
+            'Check for duplicate license, plate, registration and violation records, with input validation and database relationship safeguards.',
+          ],
+        },
+      ],
+      facts: [
+        ['Stack', 'Python, Streamlit, MariaDB, mysql-connector-python'],
+        ['Database', 'Relational schema with driver, vehicle, registration and traffic violation tables'],
+        ['Course', 'CMSC 127: Database and File Processing System'],
       ],
     },
   },
