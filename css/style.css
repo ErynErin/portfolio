@@ -210,6 +210,8 @@ p { margin: 0; }
 .meta .chip { font-size: 13px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px; font-weight: 700; font-size: 15px; }
+.hero-resume { align-self: flex-start; }
+.hero-resume svg { width: 18px; height: 18px; flex: none; }
 .btn.primary { background: var(--yellow); color: var(--bg); }
 .btn.primary:hover { background: #fef3c7; color: var(--bg); }
 .btn.ghost { color: var(--heading); }
@@ -261,9 +263,9 @@ p { margin: 0; }
 }
 
 /* "Open to internships" status pill */
-.eyebrow.status { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px; border-radius: 999px; background: rgba(253, 230, 138, .08); border: 1px solid rgba(253, 230, 138, .3); }
-.pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 0 rgba(253, 230, 138, .6); animation: pulse 2s infinite; }
-@keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(253, 230, 138, 0); } 100% { box-shadow: 0 0 0 0 rgba(253, 230, 138, 0); } }
+.eyebrow.status { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px; border-radius: 999px; color: #86efac; background: rgba(134, 239, 172, .08); border: 1px solid rgba(134, 239, 172, .3); }
+.pulse { width: 8px; height: 8px; border-radius: 50%; background: #86efac; box-shadow: 0 0 0 0 rgba(134, 239, 172, .6); animation: pulse 2s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(134, 239, 172, 0); } 100% { box-shadow: 0 0 0 0 rgba(134, 239, 172, 0); } }
 @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
 
 /* Logo slots (timeline, education) */

@@ -11,7 +11,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 
 const initials = (title) => title.replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 
-const projectHref = (p) => (p.detail ? `project.html?p=${p.slug}` : p.live || p.github || `project.html?p=${p.slug}`);
+const projectHref = (p) => (p.detail ? `project.html?project=${p.project}` : p.live || p.github || `project.html?project=${p.project}`);
 
 
 function socialLinks() {
@@ -53,7 +53,7 @@ const extAttrs = (href) => (href.startsWith('http') ? ' target="_blank" rel="noo
 /* The small buttons on a card: project page, live site and GitHub, whichever exist. */
 function cardLinks(p) {
   return [
-    p.detail && [`project.html?p=${p.slug}`, 'Details →', 'details'],
+    p.detail && [`project.html?project=${p.project}`, 'Details →', 'details'],
     p.live && [p.live, 'Live site ↗', 'live'],
     p.github && [p.github, `${ICONS.github} GitHub`, 'gh'],
   ].filter(Boolean).map(([href, label, kind]) =>
@@ -66,7 +66,8 @@ function cardLinks(p) {
  */
 function projectCard(p, i, wide) {
   const href = projectHref(p);
-  const cover = p.cover || `assets/projects/${p.slug}/cover.png`;
+  const key = p.project;
+  const cover = p.cover || `assets/projects/${key}/cover.png`;
   const awards = p.awards
     ? `<div class="awards">${p.awards.map((a) => `<span class="award">${ICONS.trophy}${esc(a)}</span>`).join('')}</div>`
     : '';
@@ -208,8 +209,9 @@ function renderHome() {
 }
 
 function renderDetail() {
-  const slug = new URLSearchParams(location.search).get('p');
-  const p = PROJECTS.find((x) => x.slug === slug);
+  const params = new URLSearchParams(location.search);
+  const project = params.get('project') || params.get('p');
+  const p = PROJECTS.find((x) => x.project === project);
   const main = document.getElementById('detail');
   if (!p) {
     main.innerHTML = '<section class="detail-hero"><h1>Project not found</h1><p class="lead"><a href="index.html#projects">Back to all projects</a></p></section>';
@@ -217,7 +219,8 @@ function renderDetail() {
   }
   document.title = `${p.title} · ${PROFILE.short}`;
   const d = p.detail || {};
-  const dir = `assets/projects/${p.slug}/`;
+  const key = p.project;
+  const dir = `assets/projects/${key}/`;
 
   const actions = [
     ...(d.demos || []).map(([label, href], i) => `<a class="btn ${i === 0 ? 'primary' : 'ghost glass'}" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`),
@@ -267,7 +270,7 @@ function renderDetail() {
     ${gallery ? `<section><div class="section-head"><h2>Gallery</h2></div><div class="gallery">${gallery}</div></section>` : ''}
   `;
   wireMedia(main);
-  renderMore(p.slug);
+  renderMore(key);
   renderFooter(document.getElementById('site-footer'));
   document.querySelectorAll('[data-socials]').forEach((el) => { el.innerHTML = socialLinks(); });
 }
@@ -277,7 +280,7 @@ function renderDetail() {
 function renderMore(current) {
   const grid = document.getElementById('more-grid');
   if (!grid) return;
-  const others = PROJECTS.filter((x) => x.slug !== current);
+  const others = PROJECTS.filter((x) => x.project !== current);
   const pick = [...others];
   for (let i = pick.length - 1; i > 0; i--) { // Fisher–Yates shuffle
     const j = Math.floor(Math.random() * (i + 1));

@@ -17,7 +17,7 @@ Everything you see is in `js/data.js`:
 
 ## Adding images
 
-Each project has a folder: `assets/projects/<slug>/`.
+Each project has a folder named by its `project` key: `assets/projects/<project>/`.
 
 | What | File | Shape |
 | --- | --- | --- |
@@ -26,11 +26,11 @@ Each project has a folder: `assets/projects/<slug>/`.
 
 Drop the file in and it appears automatically. Until then, a placeholder is shown.
 
-Slugs: `ted`, `sagap-ai`, `panko`, `aniway`, `climate-clustering`, `dorm-manager`,
-`aralin`, `city-pollution`, `ai-literacy`, `ic-sched`, `mood-tracker`, `rae-portfolio`,
+Project keys: `ted`, `sagap-ai`, `lto-system`, `panko`, `aniway`, `climate-clustering`,
+`dorm-manager`, `aralin`, `city-pollution`, `ai-literacy`, `ic-sched`, `rae-portfolio`,
 `hopeful-paw-tales`.
 
-Want a `.jpg` instead? Add `cover: 'assets/projects/<slug>/cover.jpg'` to that project.
+Want a `.jpg` instead? Add `cover: 'assets/projects/<project>/cover.jpg'` to that project.
 
 ## Demos
 

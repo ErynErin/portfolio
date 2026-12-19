@@ -2,7 +2,7 @@
  * All site content lives here.
  *
  * Projects: the card opens `live` if set, else `github`, else its detail page
- * (project.html?p=<slug>). Drop a cover image at assets/projects/<slug>/cover.png
+ * (project.html?project=<project>). Drop a cover image at assets/projects/<project>/cover.png
  * and it shows up automatically. Gallery images listed in `gallery` go in the
  * same folder; until a file exists, a labelled placeholder is shown.
  */
@@ -27,7 +27,7 @@ const SKILLS = [
 
 const PROJECTS = [
   {
-    slug: 'ted',
+    project: 'ted',
     category: ['Game'],
     highlight: true,
     why: 'A team-built platformer that placed 3rd at UNIDO ITPO Bahrain\u2019s Global Call 2026. I built the player movement, enemy AI and level progression.',
@@ -43,7 +43,7 @@ const PROJECTS = [
     ],
   },
   {
-    slug: 'sagap-ai',
+    project: 'sagap-ai',
     category: ['Web app', 'Mobile app'],
     cover: 'assets/projects/sagap-ai/dashboard.png',
     title: 'Sagap.AI',
@@ -100,7 +100,7 @@ const PROJECTS = [
     },
   },
   {
-    slug: 'lto-system',
+    project: 'lto-system',
     category: ['Web app'],
     cover: 'assets/projects/lto-system/cover.png',
     coverFit: 'contain',
@@ -139,7 +139,7 @@ const PROJECTS = [
     },
   },
   {
-    slug: 'panko',
+    project: 'panko',
     category: ['Mobile app'],
     coverBg: '#8f1537',
     highlight: true,
@@ -179,7 +179,7 @@ const PROJECTS = [
     },
   },
   {
-    slug: 'aniway',
+    project: 'aniway',
     category: ['Web app'],
     highlight: true,
     why: 'A full-stack farm-to-table store. I built the MongoDB schemas, REST API and authentication, plus the customer and merchant profiles.',
@@ -190,7 +190,7 @@ const PROJECTS = [
     github: 'https://github.com/CMSC100-Laboratory/jeenosaur',
   },
   {
-    slug: 'climate-clustering',
+    project: 'climate-clustering',
     category: ['Data science'],
     coverBg: '#ffffff',
     coverFit: 'contain',
@@ -204,7 +204,7 @@ const PROJECTS = [
     github: 'https://github.com/faegusquiza/cmsc170-k',
   },
   {
-    slug: 'dorm-manager',
+    project: 'dorm-manager',
     category: ['Mobile app'],
     coverBg: '#fbf8ff',
     title: 'Dorm Manager',
@@ -254,7 +254,7 @@ const PROJECTS = [
     },
   },
   {
-    slug: 'aralin',
+    project: 'aralin',
     category: ['Pitch'],
     cover: 'assets/projects/aralin/prototype-home.png',
     title: 'Aralin',
@@ -297,7 +297,7 @@ const PROJECTS = [
     },
   },
   {
-    slug: 'city-pollution',
+    project: 'city-pollution',
     category: ['Web app'],
     title: 'City Pollution Reduction Plan',
     when: 'Nov 2025',
@@ -333,7 +333,7 @@ const PROJECTS = [
     },
   },
   {
-    slug: 'ai-literacy',
+    project: 'ai-literacy',
     category: ['Pitch'],
     title: 'AI Literacy App',
     summary: 'A mother-tongue-first reading app for Grades 3–6 with diagnostics, worksheets, games and a teacher dashboard.',
@@ -366,7 +366,7 @@ const PROJECTS = [
     },
   },
   {
-    slug: 'ic-sched',
+    project: 'ic-sched',
     category: ['Desktop app'],
     title: 'IC-Sched',
     summary: 'A desktop course planner for UPLB ICS students: browse course offerings, pick sections and build a weekly schedule.',
@@ -406,7 +406,7 @@ const PROJECTS = [
     },
   },
   {
-    slug: 'rae-portfolio',
+    project: 'rae-portfolio',
     category: ['Website'],
     title: 'Rae Carmel Portfolio',
     summary: 'A portfolio website for video editor and animator Rae Carmel, with skills, social channels, selected works and an all-works page.',
@@ -441,7 +441,7 @@ const PROJECTS = [
     },
   },
   {
-    slug: 'hopeful-paw-tales',
+    project: 'hopeful-paw-tales',
     category: ['Website'],
     title: 'Hopeful Paw Tales',
     when: 'Feb – Apr 2024',
