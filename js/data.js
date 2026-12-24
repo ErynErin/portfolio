@@ -47,7 +47,7 @@ const PROJECTS = [
     category: ['Web app', 'Mobile app'],
     cover: 'assets/projects/sagap-ai/dashboard.png',
     title: 'Sagap.AI',
-    when: '2026',
+    when: 'Mar 2026',
     summary: 'AI-powered disaster command: an LGU dashboard and a citizen app for alerts, evacuation routes and verified reports.',
     tags: ['Product design', 'Prototype', 'AI'],
     badge: 'Proposal + prototype',
@@ -106,9 +106,9 @@ const PROJECTS = [
     coverFit: 'contain',
     coverBg: '#ffffff',
     title: 'LTO Management System',
+    when: 'Apr – May 2026',
     summary: 'A database-backed app for managing drivers, vehicles, registrations and traffic violations, with search, record validation and operational reports.',
     tags: ['Python', 'SQL', 'Streamlit', 'MariaDB'],
-    badge: 'CMSC 127 project',
     github: 'https://github.com/faegusquiza/lto-system',
     detail: {
       lead: 'A Streamlit-based Land Transportation Office management app that brings driver, vehicle, registration and traffic violation records into one database-driven workspace.',
@@ -258,6 +258,7 @@ const PROJECTS = [
     category: ['Pitch'],
     cover: 'assets/projects/aralin/prototype-home.png',
     title: 'Aralin',
+    when: 'Jan – Mar 2026',
     summary: 'A peer-to-peer academic marketplace where upper-year students tutor and sell study notes to first and second years.',
     tags: ['Startup', 'Market research', 'SDG 4'],
     badge: 'Startup pitch',
@@ -336,6 +337,7 @@ const PROJECTS = [
     project: 'ai-literacy',
     category: ['Pitch'],
     title: 'AI Literacy App',
+    when: 'Mar 2026',
     summary: 'A mother-tongue-first reading app for Grades 3–6 with diagnostics, worksheets, games and a teacher dashboard.',
     tags: ['EdTech', 'SDG 4'],
     badge: 'Concept',
@@ -372,7 +374,7 @@ const PROJECTS = [
     summary: 'A desktop course planner for UPLB ICS students: browse course offerings, pick sections and build a weekly schedule.',
     tags: ['Java', 'JavaFX'],
     github: 'https://github.com/ErynErin/IC-Sched',
-    when: 'AY 2025–2026',
+    when: 'Nov – Dec 2025',
     cover: 'assets/projects/ic-sched/04-planner.png',
     detail: {
       lead: 'A JavaFX desktop app that helps UPLB Institute of Computer Science students plan a conflict-free semester.',
@@ -409,6 +411,7 @@ const PROJECTS = [
     project: 'rae-portfolio',
     category: ['Website'],
     title: 'Rae Carmel Portfolio',
+    when: '2026',
     summary: 'A portfolio website for video editor and animator Rae Carmel, with skills, social channels, selected works and an all-works page.',
     tags: ['HTML', 'CSS', 'JavaScript'],
     live: 'https://raecarmel.github.io/portfolio/',
@@ -482,17 +485,18 @@ const PROJECTS = [
 
 /* Education, newest first */
 const EDUCATION = [
-  { logo: 'uplb', abbr: 'UPLB', school: 'University of the Philippines Los Baños', degree: 'BS Computer Science', date: 'Aug 2024 – May 2028 (expected)' },
-  { logo: 'uphsl', abbr: 'UPHSL', school: 'University of Perpetual Help System Laguna', degree: 'Senior High School', date: 'Graduated 2024', place: 'Biñan, Laguna' },
+  { logo: 'uplb', abbr: 'UPLB', school: 'University of the Philippines Los Baños · UPLB', degree: 'BS Computer Science', date: 'Aug 2024 – May 2028 (expected)' },
+  { logo: 'uphsl', abbr: 'UPHSL', school: 'University of Perpetual Help System Laguna · UPHSL', degree: 'Junior Business High School and Senior High School · Accountancy, Business, and Management (ABM)', date: '2021-2024' },
+  { logo: 'psd', abbr: 'PSD', school: 'Philippine School Doha · PSD', degree: 'Preschool, Elementary, and Junior High School', date: '2009-2020' },
 ];
 
 /* Experience timeline, oldest first. type: 'exp' | 'next' */
 const TIMELINE = [
-  { type: 'exp', logo: 'uphsl', abbr: 'UPHSL', date: 'Aug 2023 – May 2024', title: 'Treasurer', sub: 'University of Perpetual Help System Laguna' },
+  { type: 'exp', logo: 'uphsl', abbr: 'UPHSL', date: 'Aug 2023 – May 2024', title: 'Treasurer', sub: 'University of Perpetual Help System Laguna', note: 'Tracked daily expenses, balances, and collections in Google Sheets; coordinated transparent fund management and accurate reporting with fellow officers.' },
   { type: 'exp', logo: 'yes-binan', abbr: 'YES', date: 'Sep 2023 – May 2024', title: 'Secretariat Board Member', sub: 'Youth Entrepreneur Society, Biñan', note: 'Helped run a fundraiser that raised ₱10,000+' },
-  { type: 'exp', logo: 'uphsl-library', abbr: 'UPHSL', date: 'Feb – Mar 2024', title: 'On-the-Job Trainee', sub: 'UPHSL University Library', note: 'Digitized theses for the library archive' },
-  { type: 'exp', logo: 'perfume-collection', abbr: 'PC', date: 'May – Jul 2026', title: 'E-commerce Reseller & Operations Manager', sub: 'Perfume Collection' },
-  { type: 'exp', logo: 'video-editor', abbr: 'VE', date: 'Jul 2026 – Present', title: 'Freelance Video Editor', sub: 'Fitness coaching & lifestyle brands · Remote', note: 'Edits 5 short-form reels a week' },
-  { type: 'exp', logo: 'uxlb', abbr: 'UXLB', date: 'Nov 2026 – Present', title: 'Member', sub: 'User Experience Los Baños' },
+  { type: 'exp', logo: 'uphsl', abbr: 'UPHSL', date: 'Feb – Mar 2024', title: 'On-the-Job Trainee', sub: 'UPHSL University Library', note: 'Digitized theses for the library archive' },
+  { type: 'exp', logo: 'facebook.svg', abbr: 'PC', date: 'May – Jul 2026', title: 'E-Commerce Reseller & Operations Manager', sub: 'Perfume Collection' },
+  { type: 'exp', logo: 'video-editor', abbr: 'F', date: 'Jul 2026 – Present', title: 'Freelance Video Editor', sub: 'Fitness coaching & lifestyle brands', note: 'Edits 5 short-form reels a week' },
+  { type: 'exp', logo: 'uxlb.jpg', abbr: 'UXLB', circle: true, date: 'Nov 2026 – Present', title: 'Member', sub: 'User Experience Los Baños (UXLB)' },
   { type: 'next', date: 'Next', title: 'Open to internships', sub: 'Mobile · Web · UX' },
 ];

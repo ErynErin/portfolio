@@ -38,14 +38,14 @@ Want a `.jpg` instead? Add `cover: 'assets/projects/<project>/cover.jpg'` to tha
 
 ## Adding logos
 
-Put square images (PNG) in `assets/logos/`. Until a file exists, the abbreviation is shown.
+Put logo images (PNG, JPG, WEBP, or SVG) in `assets/logos/`. Until a file exists, the abbreviation is shown.
 
 | Where | File |
 | --- | --- |
 | UPLB (Education) | `uplb.png` |
-| UPHSL (Education, Treasurer) | `uphsl.png` |
-| UPHSL University Library | `uphsl-library.png` |
+| Philippine School Doha (Education) | `psd.png` |
+| UPHSL (Education, Treasurer, University Library OJT) | `uphsl.png` |
 | Youth Entrepreneur Society, Biñan | `yes-binan.png` |
-| Perfume Collection | `perfume-collection.png` |
+| E-Commerce Reseller (Facebook) | `facebook.svg` |
 | Freelance Video Editor | `video-editor.png` |
-| User Experience Los Baños | `uxlb.png` |
+| User Experience Los Baños | `uxlb.jpg` |

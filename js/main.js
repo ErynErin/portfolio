@@ -87,11 +87,12 @@ function projectCard(p, i, wide) {
   </article>`;
 }
 
-/* Square logo slot: assets/logos/<key>.png, or the org's initials until it exists. */
-function logoSlot(key, name, size, abbr) {
-  return `<div class="media logo ${size || ''}">
+/* Logo slot: assets/logos/<key>.(png|jpg|webp|svg), or initials until it exists. */
+function logoSlot(key, name, size, abbr, circle = false) {
+  const logoFile = /\.(png|jpe?g|webp|svg)$/i.test(key) ? key : `${key}.png`;
+  return `<div class="media logo ${size || ''}${circle ? ' circle' : ''}">
     <div class="placeholder">${esc(abbr || initials(name))}</div>
-    <img src="assets/logos/${esc(key)}.png" alt="" loading="lazy" data-slot>
+    <img src="assets/logos/${esc(logoFile)}" alt="" loading="lazy" data-slot>
   </div>`;
 }
 
@@ -145,7 +146,7 @@ function renderTimeline(el) {
     <ol>${TIMELINE.map((t) => `<li>
       <span class="node ${t.type}" aria-hidden="true"></span>
       <div class="entry glass">
-        ${t.logo ? logoSlot(t.logo, t.sub, "", t.abbr) : ''}
+        ${t.logo ? logoSlot(t.logo, t.sub, "", t.abbr, t.circle) : ''}
         <div class="text">
           <span class="date">${esc(t.date)}</span>
           <h3>${esc(t.title)}</h3>
